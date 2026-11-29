@@ -225,10 +225,118 @@ tr:hover td { background: rgba(255,255,255,.02); }
 .cob-total-amount { font-size: 20px; font-weight: 600; color: var(--accent); }
 .cob-total-sub { font-size: 11px; color: var(--text3); font-family: "DM Mono", monospace; }
 
+/* CONTROL COTIZACIONES */
+.cot-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 10px; margin-bottom: 16px; }
+.cot-table-wrap { overflow-x: auto; }
+.cot-table-wrap table { min-width: 960px; }
+.pill { font-size: 11px; font-family: 'DM Mono', monospace; padding: 2px 8px; border-radius: 99px; white-space: nowrap; display: inline-block; }
+.pill-enviada { background: rgba(74,158,255,.12); color: var(--ja); }
+.pill-ganada { background: rgba(82,199,122,.12); color: var(--ok); }
+.pill-perdida { background: rgba(255,107,107,.15); color: var(--danger); }
+.cot-filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.cot-filtro { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border); background: transparent; color: var(--text2); font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.cot-filtro.active { border-color: var(--accent); color: var(--accent); }
+
+/* MODO JUEGO */
+.juego-wrap { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 24px; }
+@media (max-width: 860px) { .juego-wrap { grid-template-columns: 1fr; } }
+.juego-equipo { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+@media (max-width: 600px) { .juego-equipo { grid-template-columns: 1fr; } }
+.jug-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.jug-card.yo { border-color: rgba(232,197,71,.45); }
+.jug-top { display: flex; align-items: center; gap: 10px; }
+.jug-name { font-size: 13px; font-weight: 500; }
+.jug-nivel { font-size: 11px; color: var(--accent); font-family: 'DM Mono', monospace; }
+.jug-racha { font-size: 13px; font-family: 'DM Mono', monospace; color: var(--warn); white-space: nowrap; }
+.xp-bar { height: 6px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+.xp-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #f5d97a); border-radius: 99px; transition: width .6s ease; }
+.jug-sub { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.mis-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.mis-item { display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--border); }
+.mis-item:last-child { border-bottom: none; }
+.mis-item.done .mis-txt { text-decoration: line-through; color: var(--text3); }
+.mis-item.jefe .mis-txt { color: var(--accent); }
+.mis-xp { margin-left: auto; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text3); white-space: nowrap; }
+.jugador-chip { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text2); background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 3px 10px 3px 4px; cursor: pointer; white-space: nowrap; }
+.xp-pop { position: fixed; top: 70px; left: 50%; transform: translate(-50%, 0); background: #2a2410; border: 1px solid var(--accent); color: var(--accent); font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 99px; opacity: 0; pointer-events: none; z-index: 999; white-space: nowrap; }
+.xp-pop.show { animation: xpPop 1.8s ease; }
+@keyframes xpPop { 0% { opacity: 0; transform: translate(-50%, 0); } 15% { opacity: 1; transform: translate(-50%, -6px); } 75% { opacity: 1; transform: translate(-50%, -10px); } 100% { opacity: 0; transform: translate(-50%, -24px); } }
+
 /* TOAST */
 .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--surface2); border: 1px solid var(--border2); color: var(--text); font-size: 12px; font-family: 'DM Mono', monospace; padding: 7px 16px; border-radius: 99px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 999; }
 .toast.show { opacity: 1; }
 .loading { text-align: center; padding: 24px 0; color: var(--text3); font-family: 'DM Mono', monospace; font-size: 12px; }
+/* ── ESTILO GLASS ── */
+:root {
+  --surface: rgba(255,255,255,0.045); --surface2: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.18);
+}
+body {
+  background-color: #0b0b10;
+  background-image:
+    radial-gradient(900px 600px at 10% -10%, rgba(74,158,255,0.18), transparent 60%),
+    radial-gradient(800px 600px at 100% 0%, rgba(192,132,252,0.14), transparent 60%),
+    radial-gradient(900px 700px at 50% 110%, rgba(232,197,71,0.10), transparent 60%);
+  background-attachment: fixed;
+}
+.topbar { background: rgba(11,11,16,0.55); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid rgba(255,255,255,0.07); }
+.res-card, .member-col, .lic-table-wrap, .cob-total-card, .jug-card, .mis-box, .alerta-item, .nav, .jugador-chip {
+  backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.res-card, .member-col, .lic-table-wrap, .jug-card, .mis-box { border-radius: 14px; }
+.res-card:hover { border-color: rgba(255,255,255,0.22); transform: translateY(-1px); }
+.res-card { transition: border-color .15s, transform .15s; }
+.task-item { background: rgba(255,255,255,0.04); }
+thead { background: rgba(255,255,255,0.04); }
+.modal-overlay { background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.modal { background: rgba(28,28,36,0.82); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.toast, .xp-pop { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+option { background: #1a1a22; color: var(--text); }
+.nav-btn.active { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); }
+/* ── TEMA CLARO GLASSY (estilo video) ── */
+body.claro {
+  --surface: rgba(255,255,255,0.36); --surface2: rgba(255,255,255,0.52);
+  --border: rgba(255,255,255,0.55); --border2: rgba(255,255,255,0.9);
+  --text: #1f1a16; --text2: rgba(31,26,22,0.68); --text3: rgba(31,26,22,0.46);
+  --accent: #0f8a66; --ok: #1f9d55; --fachl: #1f9d55; --ja: #2f6fdb; --santi: #8b46d6; --danger: #d93b3b; --warn: #d9761a;
+  background-color: #dff3ea;
+  background-image:
+    radial-gradient(700px 500px at 10% 15%, rgba(255,255,255,0.95), transparent 60%),
+    radial-gradient(650px 520px at 90% 10%, rgba(120,214,180,0.55), transparent 62%),
+    radial-gradient(850px 650px at 75% 95%, rgba(64,178,140,0.35), transparent 60%),
+    radial-gradient(600px 420px at 0% 100%, rgba(200,240,225,0.9), transparent 60%),
+    linear-gradient(135deg, #f4fbf8 0%, #cdeee0 55%, #9fdcc4 100%);
+  background-attachment: fixed;
+}
+body.claro .topbar { background: rgba(255,255,255,0.32); border-bottom: 1px solid rgba(255,255,255,0.65); }
+body.claro .res-card, body.claro .member-col, body.claro .lic-table-wrap, body.claro .cob-total-card, body.claro .jug-card, body.claro .mis-box, body.claro .alerta-item, body.claro .nav, body.claro .jugador-chip {
+  box-shadow: 0 10px 30px rgba(25,80,60,0.14), inset 0 1px 0 rgba(255,255,255,0.75);
+  backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+body.claro .res-card, body.claro .member-col, body.claro .lic-table-wrap, body.claro .jug-card, body.claro .mis-box { border-radius: 20px; }
+body.claro .res-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(25,80,60,0.2), inset 0 1px 0 rgba(255,255,255,0.8); }
+body.claro .alerta-item { border-left-width: 4px; }
+body.claro .nav { border-radius: 99px; }
+body.claro .nav-btn { border-radius: 99px; }
+body.claro .nav-btn.active { background: #1f1a16; color: #fff; border: 1px solid #1f1a16; }
+body.claro .task-item { background: rgba(255,255,255,0.45); }
+body.claro thead { background: rgba(255,255,255,0.3); }
+body.claro tr:hover td { background: rgba(255,255,255,0.25); }
+body.claro .form-input, body.claro .form-select, body.claro .add-input { background: rgba(255,255,255,0.65); border-color: rgba(255,255,255,0.9); }
+body.claro input[type=date] { color-scheme: light; }
+body.claro option { background: #f6f0ea; color: #1f1a16; }
+body.claro .modal-overlay { background: rgba(20,70,50,0.25); }
+body.claro .modal { background: rgba(255,255,255,0.74); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 24px 60px rgba(20,70,50,0.3); border-radius: 22px; }
+body.claro .btn-save { background: #1f1a16; color: #fff; border-color: #1f1a16; }
+body.claro .btn-save:hover { background: #3a322b; }
+body.claro .lic-add-btn { background: #1f1a16; color: #fff; border-color: #1f1a16; border-radius: 99px; }
+body.claro .lic-add-btn:hover { background: #3a322b; color: #fff; }
+body.claro .cot-filtro.active { background: #1f1a16; color: #fff; border-color: #1f1a16; }
+body.claro .xp-pop { background: rgba(255,255,255,0.85); }
+body.claro .xp-fill { background: linear-gradient(90deg, #0f8a66, #4fd1a5); }
+body.claro .toast { background: rgba(255,255,255,0.85); }
+.tema-btn { font-size: 14px; padding: 4px 9px; }
 </style>
 </head>
 <body>
@@ -237,7 +345,7 @@ tr:hover td { background: rgba(255,255,255,.02); }
   <div class="logo">Pendientes <span>/ Grupo Penta</span></div>
   <nav class="nav" id="mainNav">
     <button class="nav-btn active" onclick="showView('resumen')">Resumen</button>
-    <button class="nav-btn" onclick="showView('cotizaciones')">Cotizaciones</button>
+    <button class="nav-btn" id="nav-cotizaciones" onclick="showView('cotizaciones')">Cotizaciones</button>
     <button class="nav-btn" onclick="showView('facturacion')">Facturación</button>
     <button class="nav-btn" onclick="showView('notas')">Notas</button>
     <button class="nav-btn" onclick="showView('tareas')">Tareas físicas</button>
@@ -246,6 +354,8 @@ tr:hover td { background: rgba(255,255,255,.02); }
     <button class="nav-btn" id="nav-licencias" onclick="showView('licencias')">Licencias & Pagos</button>
   </nav>
   <div class="sync-row">
+    <button class="jugador-chip tema-btn" onclick="window.toggleTema()" title="Cambiar tema claro / oscuro">🌗</button>
+    <div class="jugador-chip" id="jugador-chip" onclick="window.cambiarJugador()" title="Cambiar jugador">🎮</div>
     <div class="sync-dot" id="syncDot"></div>
     <div class="sync-lbl" id="syncLbl">conectando</div>
   </div>
@@ -255,13 +365,46 @@ tr:hover td { background: rgba(255,255,255,.02); }
 
   <!-- RESUMEN -->
   <div id="view-resumen">
+    <div id="juego-panel"></div>
     <div id="alertas-container"></div>
+    <div id="alertas-cot"></div>
     <div class="resumen-grid" id="resumen-cards"></div>
   </div>
 
   <!-- SECCIONES PENDIENTES -->
   <div id="view-cotizaciones" style="display:none">
-    <div class="sec-header"><div class="sec-title">Cotizaciones</div><div class="sec-count" id="total-cotizaciones"></div></div>
+    <div class="lic-toolbar">
+      <div>
+        <div class="sec-title">Control de cotizaciones</div>
+        <div class="sec-count" id="cot-count-lbl" style="margin-top:3px"></div>
+      </div>
+      <button class="lic-add-btn" onclick="window.openCotModal()">+ Nueva cotización</button>
+    </div>
+    <div class="cot-stats" id="cot-stats"></div>
+    <div class="lic-toolbar">
+      <div class="cot-filtros" id="cot-filtros"></div>
+      <input class="add-input" id="cot-buscar" placeholder="Buscar cliente, producto o folio…" style="max-width:280px" oninput="window.renderCot()"/>
+    </div>
+    <div class="lic-table-wrap cot-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Qué pide</th>
+            <th>Importe</th>
+            <th>Estado</th>
+            <th>Seguimiento</th>
+            <th>Cotizó</th>
+            <th>Notas</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cot-tbody"><tr><td colspan="10" class="loading">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="sec-header" style="margin-top:28px"><div class="sec-title" style="font-size:14px;color:var(--text2)">Pendientes de cotización por persona</div><div class="sec-count" id="total-cotizaciones"></div></div>
     <div class="members-grid" id="grid-cotizaciones"></div>
   </div>
   <div id="view-facturacion" style="display:none">
@@ -469,11 +612,106 @@ tr:hover td { background: rgba(255,255,255,.02); }
   </div>
 </div>
 
+<!-- MODAL COTIZACIÓN -->
+<div class="modal-overlay" id="cotModalOverlay" onclick="if(event.target.id==='cotModalOverlay') window.closeCotModal()">
+  <div class="modal" style="max-width:560px;max-height:92vh;overflow-y:auto">
+    <h3 id="cot-modal-title">Nueva cotización</h3>
+    <input type="hidden" id="qf-edit-id"/>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Folio</label>
+        <input class="form-input" id="qf-folio" placeholder="COT-001"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fecha</label>
+        <input class="form-input" id="qf-fecha" type="date"/>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Cliente</label>
+        <input class="form-input" id="qf-cliente" placeholder="Nombre del cliente…"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tipo de cliente</label>
+        <select class="form-select" id="qf-tipo">
+          <option value="Gobierno">Gobierno</option>
+          <option value="Escuela">Escuela</option>
+          <option value="Notaría">Notaría</option>
+          <option value="Tienda / Papelería">Tienda / Papelería</option>
+          <option value="Empresa">Empresa</option>
+          <option value="Particular">Particular</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contacto</label>
+        <input class="form-input" id="qf-contacto" placeholder="Tel. o correo"/>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Qué pide</label>
+        <input class="form-input" id="qf-pide" placeholder="ej. 3 laptops, tóner, cámaras…"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Importe ($)</label>
+        <input class="form-input" id="qf-importe" type="number" min="0" step="0.01" placeholder="0.00"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Medio</label>
+        <select class="form-select" id="qf-medio">
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Gmail">Gmail</option>
+          <option value="Llamada">Llamada</option>
+          <option value="Marketplace">Marketplace</option>
+          <option value="Mostrador">Mostrador</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Estado</label>
+        <select class="form-select" id="qf-estado" onchange="window.toggleMotivo()">
+          <option value="Enviada">Enviada</option>
+          <option value="Ganada">Ganada</option>
+          <option value="Perdida">Perdida</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Próximo seguimiento</label>
+        <input class="form-input" id="qf-seg" type="date"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cotizó</label>
+        <select class="form-select" id="qf-cotizo">
+          <option value="José Aarón">José Aarón</option>
+          <option value="FACHL">FACHL</option>
+          <option value="Santiago">Santiago</option>
+        </select>
+      </div>
+      <div class="form-group" id="qf-motivo-wrap">
+        <label class="form-label">Motivo si se perdió</label>
+        <select class="form-select" id="qf-motivo">
+          <option value="">—</option>
+          <option value="Precio">Precio</option>
+          <option value="Tiempo de entrega">Tiempo de entrega</option>
+          <option value="No respondió">No respondió</option>
+          <option value="Compró en otro lado">Compró en otro lado</option>
+          <option value="Ya no lo necesita">Ya no lo necesita</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Notas</label>
+        <input class="form-input" id="qf-notas" placeholder="Notas adicionales…"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="window.closeCotModal()">Cancelar</button>
+      <button class="btn-save" onclick="window.saveCot()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="xp-pop" id="xp-pop"></div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue, push, update, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, onValue, push, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDvE1X0qsshiQhnjhgqoIRjQ4RfwjZ19NM",
@@ -505,6 +743,7 @@ let allData = {};
 SECTIONS.forEach(s => { allData[s.id] = {}; MEMBERS.forEach(m => { allData[s.id][m.id] = {}; }); });
 let licData = {};
 let cobData = {};
+let cotData = {};
 
 function setLive() {
   document.getElementById('syncDot').classList.add('live');
@@ -765,6 +1004,7 @@ window.saveAbono = () => {
   const fecha = document.getElementById('ab-fecha').value;
   const nota  = document.getElementById('ab-nota').value.trim();
   push(ref(db, `cobranza/${currentCobId}/abonos`), { monto, fecha, nota, ts: Date.now() });
+  ganarXP(10, 'Abono cobrado');
   toast('Abono guardado ✓');
   window.closeAbonoModal();
 };
@@ -823,6 +1063,367 @@ window.saveCobEntry = () => {
   window.closeCobModal();
 };
 window.delCob = (id) => { remove(ref(db, `cobranza/${id}`)); toast('Eliminado'); };
+
+// ── CONTROL DE COTIZACIONES ───────────────────────────────────
+let cotFiltro = 'abiertas';
+const COT_FILTROS = [['abiertas','Abiertas'],['vencidas','Seguimiento vencido'],['Ganada','Ganadas'],['Perdida','Perdidas'],['todas','Todas']];
+
+function cotItems() { return Object.entries(cotData).map(e => Object.assign({ id: e[0] }, e[1])); }
+function cotVencida(i) {
+  if (i.estado !== 'Enviada') return false;
+  const d = diasRestantes(i.seguimiento);
+  return d !== null && d <= 0;
+}
+function fechaFmtCot(f) { return f ? f.split('-').reverse().join('/') : '—'; }
+function isoMas(dias) {
+  const d = new Date(); d.setDate(d.getDate() + dias);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function siguienteFolio() {
+  let max = 0;
+  Object.values(cotData).forEach(v => { const m = String(v.folio || '').match(/(\d+)\s*$/); if (m) max = Math.max(max, parseInt(m[1], 10)); });
+  return 'COT-' + String(max + 1).padStart(3, '0');
+}
+function cotStats() {
+  const it = cotItems();
+  const gan = it.filter(i => i.estado === 'Ganada');
+  const per = it.filter(i => i.estado === 'Perdida');
+  const env = it.filter(i => i.estado === 'Enviada');
+  const cerradas = gan.length + per.length;
+  return {
+    total: it.length, ganadas: gan.length, perdidas: per.length, abiertas: env.length,
+    tasa: cerradas ? Math.round(gan.length * 100 / cerradas) : 0,
+    montoGanado: gan.reduce((s, i) => s + Number(i.importe || 0), 0),
+    montoEspera: env.reduce((s, i) => s + Number(i.importe || 0), 0),
+    vencidas: it.filter(cotVencida)
+  };
+}
+function statCard(label, value, sub, color) {
+  return '<div class="cob-total-card"><div class="cob-total-label">' + label + '</div>' +
+    '<div class="cob-total-amount" style="font-size:18px;' + (color ? 'color:' + color : '') + '">' + value + '</div>' +
+    (sub ? '<div class="cob-total-sub">' + sub + '</div>' : '') + '</div>';
+}
+
+window.setCotFiltro = (f) => { cotFiltro = f; window.renderCot(); };
+
+window.renderCot = () => {
+  const tbody = document.getElementById('cot-tbody');
+  if (!tbody) return;
+  const st = cotStats();
+  document.getElementById('cot-count-lbl').textContent = st.abiertas + ' abierta' + (st.abiertas !== 1 ? 's' : '') + ' · ' + fmt(st.montoEspera) + ' en espera';
+  document.getElementById('cot-stats').innerHTML =
+    statCard('Cotizaciones', st.total, st.abiertas + ' abierta' + (st.abiertas !== 1 ? 's' : '')) +
+    statCard('Ganadas', st.ganadas, st.perdidas + ' perdida' + (st.perdidas !== 1 ? 's' : ''), 'var(--ok)') +
+    statCard('Tasa de cierre', st.tasa + '%', 'de las ya cerradas') +
+    statCard('Monto ganado', fmt(st.montoGanado), '', 'var(--ok)') +
+    statCard('Monto en espera', fmt(st.montoEspera), '') +
+    statCard('Seguimientos vencidos', st.vencidas.length, 'hoy o antes', st.vencidas.length ? 'var(--danger)' : 'var(--text)');
+  document.getElementById('cot-filtros').innerHTML = COT_FILTROS.map(f =>
+    '<button class="cot-filtro' + (cotFiltro === f[0] ? ' active' : '') + '" onclick="window.setCotFiltro(\'' + f[0] + '\')">' + f[1] + '</button>'
+  ).join('');
+
+  const q = (document.getElementById('cot-buscar').value || '').toLowerCase().trim();
+  let items = cotItems();
+  if (cotFiltro === 'abiertas') items = items.filter(i => i.estado === 'Enviada');
+  else if (cotFiltro === 'vencidas') items = items.filter(cotVencida);
+  else if (cotFiltro !== 'todas') items = items.filter(i => i.estado === cotFiltro);
+  if (q) items = items.filter(i => ((i.cliente || '') + ' ' + (i.pide || '') + ' ' + (i.folio || '')).toLowerCase().includes(q));
+  items.sort((a, b) => {
+    const ra = a.estado === 'Enviada' ? 0 : 1, rb = b.estado === 'Enviada' ? 0 : 1;
+    if (ra !== rb) return ra - rb;
+    if (ra === 0) return (diasRestantes(a.seguimiento) ?? 9999) - (diasRestantes(b.seguimiento) ?? 9999);
+    return (b.fecha || '').localeCompare(a.fecha || '') || (b.ts || 0) - (a.ts || 0);
+  });
+
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="10" class="task-empty" style="text-align:center;padding:24px">' +
+      (cotItems().length ? 'Nada en este filtro' : 'Sin cotizaciones — agrega una con el botón + Nueva cotización') + '</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = items.map(i => {
+    const pill = i.estado === 'Ganada' ? 'pill-ganada' : i.estado === 'Perdida' ? 'pill-perdida' : 'pill-enviada';
+    let seg = '<span style="color:var(--text3)">—</span>';
+    if (i.estado === 'Enviada') {
+      const d = diasRestantes(i.seguimiento);
+      seg = i.seguimiento
+        ? '<span class="lic-dias ' + diasClass(d) + '">' + fechaFmtCot(i.seguimiento) + (d !== null && d <= 0 ? (d === 0 ? ' · hoy' : ' · vencido') : '') + '</span>'
+        : '<span style="color:var(--warn);font-size:12px">sin fecha</span>';
+    }
+    const sub = [i.tipo, i.medio, i.contacto].filter(Boolean).map(escHtml).join(' · ');
+    const quick = i.estado === 'Enviada'
+      ? '<button class="lic-edit" title="Marcar como ganada" onclick="window.setCotEstado(\'' + i.id + '\',\'Ganada\')">✓</button>' +
+        '<button class="lic-edit" title="Posponer seguimiento 3 días" style="font-size:11px" onclick="window.posponerCot(\'' + i.id + '\')">+3d</button>'
+      : '';
+    return '<tr>' +
+      '<td style="font-family:\'DM Mono\',monospace;font-size:12px;white-space:nowrap">' + escHtml(i.folio || '—') + '</td>' +
+      '<td style="font-family:\'DM Mono\',monospace;font-size:12px;white-space:nowrap">' + fechaFmtCot(i.fecha) + '</td>' +
+      '<td><div class="lic-nombre">' + escHtml(i.cliente || '') + '</div>' + (sub ? '<div style="font-size:11px;color:var(--text3);margin-top:2px">' + sub + '</div>' : '') + '</td>' +
+      '<td style="max-width:220px">' + escHtml(i.pide || '') + '</td>' +
+      '<td style="font-family:\'DM Mono\',monospace;font-size:12px;white-space:nowrap">' + fmt(i.importe) + '</td>' +
+      '<td><span class="pill ' + pill + '">' + escHtml(i.estado || '') + '</span>' + (i.estado === 'Perdida' && i.motivo ? '<div style="font-size:11px;color:var(--text3);margin-top:3px">' + escHtml(i.motivo) + '</div>' : '') + '</td>' +
+      '<td>' + seg + '</td>' +
+      '<td style="color:var(--text2);white-space:nowrap">' + escHtml(i.cotizo || '') + '</td>' +
+      '<td style="max-width:160px;color:var(--text3)">' + escHtml(i.notas || '') + '</td>' +
+      '<td><div style="display:flex;gap:6px;align-items:center">' + quick +
+        '<button class="lic-edit" onclick="window.editCot(\'' + i.id + '\')" title="Editar">✎</button>' +
+        '<button class="lic-del" onclick="window.delCot(\'' + i.id + '\')" title="Eliminar">✕</button>' +
+      '</div></td>' +
+    '</tr>';
+  }).join('');
+};
+
+function renderCotAlertas() {
+  const el = document.getElementById('alertas-cot');
+  const nav = document.getElementById('nav-cotizaciones');
+  const venc = cotItems().filter(cotVencida).sort((a, b) => (diasRestantes(a.seguimiento) || 0) - (diasRestantes(b.seguimiento) || 0));
+  if (nav) nav.classList.toggle('has-alert', venc.length > 0);
+  if (!el) return;
+  if (!venc.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="alertas-section"><div class="alertas-title">📄 Cotizaciones por dar seguimiento</div>' +
+    venc.map(i => {
+      const d = diasRestantes(i.seguimiento);
+      const txt = d === 0 ? 'Hoy' : 'Hace ' + Math.abs(d) + ' día(s)';
+      return '<div class="alerta-item warn" style="cursor:pointer" onclick="showView(\'cotizaciones\')">' +
+        '<div class="alerta-icon">📄</div>' +
+        '<div class="alerta-body"><div class="alerta-title">' + escHtml(i.cliente || '') + ' · ' + fmt(i.importe) + '</div>' +
+        '<div class="alerta-sub">' + escHtml(i.pide || '') + (i.cotizo ? ' · ' + escHtml(i.cotizo) : '') + '</div></div>' +
+        '<div class="alerta-dias ' + (d === 0 ? 'hoy' : 'warn') + '">' + txt + '</div></div>';
+    }).join('') + '</div>';
+}
+
+onValue(ref(db, 'cotizaciones_ctrl'), snap => {
+  cotData = snap.val() || {};
+  window.renderCot();
+  renderCotAlertas();
+  renderResumen();
+  setLive();
+});
+
+function fillCotModal(d) {
+  d = d || {};
+  const nuevo = !d._id;
+  document.getElementById('qf-folio').value    = d.folio    || (nuevo ? siguienteFolio() : '');
+  document.getElementById('qf-fecha').value    = d.fecha    || (nuevo ? isoMas(0) : '');
+  document.getElementById('qf-cliente').value  = d.cliente  || '';
+  document.getElementById('qf-tipo').value     = d.tipo     || 'Particular';
+  document.getElementById('qf-contacto').value = d.contacto || '';
+  document.getElementById('qf-pide').value     = d.pide     || '';
+  document.getElementById('qf-importe').value  = d.importe  || '';
+  document.getElementById('qf-medio').value    = d.medio    || 'WhatsApp';
+  document.getElementById('qf-estado').value   = d.estado   || 'Enviada';
+  document.getElementById('qf-seg').value      = d.seguimiento || (nuevo ? isoMas(2) : '');
+  document.getElementById('qf-cotizo').value   = d.cotizo   || 'FACHL';
+  document.getElementById('qf-motivo').value   = d.motivo   || '';
+  document.getElementById('qf-notas').value    = d.notas    || '';
+  document.getElementById('qf-edit-id').value  = d._id      || '';
+  window.toggleMotivo();
+}
+window.toggleMotivo = () => {
+  document.getElementById('qf-motivo-wrap').style.display = document.getElementById('qf-estado').value === 'Perdida' ? '' : 'none';
+};
+window.openCotModal = () => {
+  document.getElementById('cot-modal-title').textContent = 'Nueva cotización';
+  fillCotModal();
+  document.getElementById('cotModalOverlay').classList.add('open');
+  document.getElementById('qf-cliente').focus();
+};
+window.editCot = (id) => {
+  const item = cotData[id];
+  if (!item) return;
+  document.getElementById('cot-modal-title').textContent = 'Editar cotización';
+  fillCotModal(Object.assign({}, item, { _id: id }));
+  document.getElementById('cotModalOverlay').classList.add('open');
+};
+window.closeCotModal = () => document.getElementById('cotModalOverlay').classList.remove('open');
+window.saveCot = () => {
+  const cliente = document.getElementById('qf-cliente').value.trim();
+  if (!cliente) { document.getElementById('qf-cliente').focus(); return; }
+  const editId = document.getElementById('qf-edit-id').value;
+  const estado = document.getElementById('qf-estado').value;
+  const entry = {
+    folio:       document.getElementById('qf-folio').value.trim(),
+    fecha:       document.getElementById('qf-fecha').value,
+    cliente,
+    tipo:        document.getElementById('qf-tipo').value,
+    contacto:    document.getElementById('qf-contacto').value.trim(),
+    pide:        document.getElementById('qf-pide').value.trim(),
+    importe:     parseFloat(document.getElementById('qf-importe').value) || 0,
+    medio:       document.getElementById('qf-medio').value,
+    estado,
+    seguimiento: document.getElementById('qf-seg').value,
+    cotizo:      document.getElementById('qf-cotizo').value,
+    motivo:      estado === 'Perdida' ? document.getElementById('qf-motivo').value : '',
+    notas:       document.getElementById('qf-notas').value.trim(),
+    ts:          Date.now(),
+  };
+  if (editId) {
+    const antes = (cotData[editId] || {}).estado;
+    update(ref(db, 'cotizaciones_ctrl/' + editId), entry); toast('Actualizado ✓');
+    if (estado === 'Ganada' && antes !== 'Ganada') ganarXP(50, 'Cotización ganada');
+  }
+  else { push(ref(db, 'cotizaciones_ctrl'), entry); toast('Cotización guardada ✓'); ganarXP(10, 'Cotización registrada'); }
+  window.closeCotModal();
+};
+window.setCotEstado = (id, estado) => {
+  update(ref(db, 'cotizaciones_ctrl/' + id), { estado });
+  if (estado === 'Ganada' && (cotData[id] || {}).estado !== 'Ganada') ganarXP(50, 'Cotización ganada');
+  toast(estado === 'Ganada' ? '¡Ganada! Sigue la compra ✓' : 'Actualizado ✓');
+};
+window.posponerCot = (id) => {
+  update(ref(db, 'cotizaciones_ctrl/' + id), { seguimiento: isoMas(3) });
+  ganarXP(5, 'Seguimiento');
+  toast('Seguimiento en 3 días');
+};
+window.delCot = (id) => {
+  if (!confirm('¿Eliminar esta cotización?')) return;
+  remove(ref(db, 'cotizaciones_ctrl/' + id));
+  toast('Eliminada');
+};
+
+// ── TEMA ───────────────────────────────────────────────────────
+let temaActual = 'claro';
+try { temaActual = localStorage.getItem('penta_tema') || 'claro'; } catch (e) {}
+function aplicarTema(t) { document.body.classList.toggle('claro', t !== 'oscuro'); }
+aplicarTema(temaActual);
+window.toggleTema = () => {
+  temaActual = temaActual === 'oscuro' ? 'claro' : 'oscuro';
+  try { localStorage.setItem('penta_tema', temaActual); } catch (e) {}
+  aplicarTema(temaActual);
+};
+
+// ── MODO JUEGO ────────────────────────────────────────────────
+const NIVELES = [
+  { min: 0,    nombre: 'Ayudante' },
+  { min: 500,  nombre: 'Encargado' },
+  { min: 1500, nombre: 'Administrador' },
+  { min: 4000, nombre: 'Director' },
+  { min: 8000, nombre: 'Dueño' },
+];
+const MISIONES = {
+  ja:    [ { id: 'corte', txt: 'Corte de caja del día' }, { id: 'seguimiento', txt: 'Seguimiento a cotizaciones vencidas' }, { id: 'notas', txt: 'Notas y remisiones del día en el sistema' } ],
+  fachl: [ { id: 'cotizar', txt: 'Responder cotizaciones del día' }, { id: 'facturas', txt: 'Registrar facturas emitidas' }, { id: 'proveedores', txt: 'Revisar pagos a proveedores' } ],
+  santi: [ { id: 'almacen', txt: 'Orden del almacén' }, { id: 'fotos', txt: 'Fotos de entregas en el folder' }, { id: 'marketplace', txt: 'Publicar en Marketplace' } ],
+};
+const XP_MISION = 15, XP_JEFE = 100;
+let juegoData = {};
+let jugador = null;
+try { jugador = localStorage.getItem('penta_jugador'); } catch (e) {}
+
+function isoDe(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function hoyISO() { return isoDe(new Date()); }
+function lunesISO() { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoDe(d); }
+function xpDe(m) { return Number((juegoData[m] || {}).xp || 0); }
+function diaDe(m, iso) { return (((juegoData[m] || {}).dias) || {})[iso] || {}; }
+function nivelDe(xp) {
+  let n = 0;
+  NIVELES.forEach((l, i) => { if (xp >= l.min) n = i; });
+  const sig = NIVELES[n + 1];
+  return { n: n + 1, nombre: NIVELES[n].nombre, min: NIVELES[n].min, sig: sig ? sig.min : null };
+}
+function diaCompleto(m, iso) { const d = diaDe(m, iso); return MISIONES[m].every(x => d[x.id]); }
+function rachaDe(m) {
+  let r = 0;
+  const d = new Date();
+  if (!diaCompleto(m, isoDe(d))) d.setDate(d.getDate() - 1);
+  for (let k = 0; k < 400; k++) {
+    if (d.getDay() === 0) { d.setDate(d.getDate() - 1); continue; }
+    if (diaCompleto(m, isoDe(d))) { r++; d.setDate(d.getDate() - 1); } else break;
+  }
+  return r;
+}
+function xpPop(txt) {
+  const el = document.getElementById('xp-pop');
+  if (!el) return;
+  el.textContent = txt;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+}
+function ganarXP(pts, motivo, quien) {
+  const m = quien || jugador;
+  if (!m) { toast('Elige quién eres (arriba en Resumen) para ganar XP'); return; }
+  const antes = xpDe(m);
+  runTransaction(ref(db, 'juego/' + m + '/xp'), v => Math.max(0, (v || 0) + pts));
+  if (pts > 0) {
+    xpPop('+' + pts + ' XP · ' + motivo);
+    const nv = nivelDe(antes + pts);
+    if (nv.n > nivelDe(antes).n) setTimeout(() => xpPop('⬆ ¡Subiste a nivel ' + nv.n + ': ' + nv.nombre + '!'), 1900);
+  }
+}
+
+window.toggleMision = (m, id, checked) => {
+  const iso = hoyISO();
+  const antes = Object.assign({}, diaDe(m, iso));
+  update(ref(db, 'juego/' + m + '/dias/' + iso), { [id]: checked });
+  ganarXP(checked ? XP_MISION : -XP_MISION, 'Misión', m);
+  antes[id] = checked;
+  if (checked && MISIONES[m].every(x => antes[x.id])) setTimeout(() => xpPop('🔥 ¡Día completo! Racha ' + (rachaDe(m) + 1)), 1900);
+};
+window.toggleJefe = (checked) => {
+  update(ref(db, 'juego/ja/jefes'), { [lunesISO()]: checked });
+  ganarXP(checked ? XP_JEFE : -XP_JEFE, 'Jefe semanal vencido', 'ja');
+};
+window.elegirJugador = (m) => {
+  jugador = m;
+  try { localStorage.setItem('penta_jugador', m); } catch (e) {}
+  renderJuego();
+};
+window.cambiarJugador = () => {
+  jugador = null;
+  try { localStorage.removeItem('penta_jugador'); } catch (e) {}
+  renderJuego();
+  window.showView('resumen');
+};
+
+function renderJuego() {
+  const panel = document.getElementById('juego-panel');
+  const chip = document.getElementById('jugador-chip');
+  const yo = MEMBERS.find(x => x.id === jugador);
+  if (chip) chip.innerHTML = yo
+    ? '<span class="avatar ' + yo.avClass + '" style="width:22px;height:22px;font-size:10px">' + yo.initials + '</span>Nv ' + nivelDe(xpDe(yo.id)).n + ' · 🔥' + rachaDe(yo.id)
+    : '🎮 ¿Quién eres?';
+  if (!panel) return;
+  const hoy = hoyISO();
+  let html = '<div class="juego-wrap"><div class="juego-equipo">' + MEMBERS.map(m => {
+    const xp = xpDe(m.id);
+    const nv = nivelDe(xp);
+    const pct = nv.sig ? Math.round((xp - nv.min) * 100 / (nv.sig - nv.min)) : 100;
+    const hechas = MISIONES[m.id].filter(x => diaDe(m.id, hoy)[x.id]).length;
+    return '<div class="jug-card' + (m.id === jugador ? ' yo' : '') + '">' +
+      '<div class="jug-top"><span class="avatar ' + m.avClass + '">' + m.initials + '</span>' +
+      '<div style="flex:1;min-width:0"><div class="jug-name">' + m.name + '</div><div class="jug-nivel">Nv ' + nv.n + ' · ' + nv.nombre + '</div></div>' +
+      '<div class="jug-racha" title="Días seguidos con las 3 misiones (domingo no cuenta)">🔥 ' + rachaDe(m.id) + '</div></div>' +
+      '<div class="xp-bar"><div class="xp-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="jug-sub"><span>' + xp + ' XP' + (nv.sig ? ' / ' + nv.sig : '') + '</span><span>Hoy ' + hechas + '/' + MISIONES[m.id].length + '</span></div>' +
+    '</div>';
+  }).join('') + '</div>';
+
+  if (!yo) {
+    html += '<div class="mis-box"><div class="alertas-title">🎮 ¿Quién eres en este dispositivo?</div><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      MEMBERS.map(m => '<button class="cot-filtro" onclick="window.elegirJugador(\'' + m.id + '\')">' + m.name + '</button>').join('') + '</div></div>';
+  } else {
+    const dia = diaDe(yo.id, hoy);
+    html += '<div class="mis-box"><div class="alertas-title">🎯 Misiones de hoy · ' + yo.name +
+      ' <a onclick="window.cambiarJugador()" style="cursor:pointer;color:var(--text3);text-transform:none;margin-left:6px">(cambiar)</a></div>' +
+      MISIONES[yo.id].map(x =>
+        '<label class="mis-item' + (dia[x.id] ? ' done' : '') + '"><input type="checkbox" class="task-cb" ' + (dia[x.id] ? 'checked' : '') +
+        ' onchange="window.toggleMision(\'' + yo.id + '\',\'' + x.id + '\',this.checked)"/><span class="mis-txt">' + x.txt + '</span><span class="mis-xp">+' + XP_MISION + ' XP</span></label>'
+      ).join('');
+    if (yo.id === 'ja') {
+      const jefe = (((juegoData.ja || {}).jefes) || {})[lunesISO()];
+      html += '<label class="mis-item jefe' + (jefe ? ' done' : '') + '"><input type="checkbox" class="task-cb" ' + (jefe ? 'checked' : '') +
+        ' onchange="window.toggleJefe(this.checked)"/><span class="mis-txt">👾 Jefe de la semana: resumen financiero con papá</span><span class="mis-xp">+' + XP_JEFE + ' XP</span></label>';
+    }
+    html += '</div>';
+  }
+  panel.innerHTML = html + '</div>';
+}
+
+onValue(ref(db, 'juego'), snap => {
+  juegoData = snap.val() || {};
+  renderJuego();
+  setLive();
+});
+renderJuego();
 
 // ── TASKS ──────────────────────────────────────────────────────
 function renderColumn(section, member) {
@@ -922,6 +1523,14 @@ function renderResumen() {
     <div class="res-number" style="${proximos>0?'color:var(--danger)':''}">${proximos>0?proximos:totalLic}</div>
     <div class="res-sub">${proximos>0?'pago(s) próximo(s) ≤5 días':totalLic+' registro'+( totalLic!==1?'s':'') +' activo'+(totalLic!==1?'s':'')}</div>
   </div>`;
+  // Cotizaciones card
+  const cst = cotStats();
+  html += '<div class="res-card" onclick="showView(\'cotizaciones\')" style="' + (cst.vencidas.length ? 'border-color:rgba(249,115,22,.45)' : '') + '">' +
+    '<div class="res-card-top"><span class="res-label">Cotizaciones abiertas</span><span class="res-icon">📄</span></div>' +
+    '<div class="res-number">' + cst.abiertas + '</div>' +
+    '<div class="res-sub">' + fmt(cst.montoEspera) + ' en espera</div>' +
+    '<div class="res-sub" style="' + (cst.vencidas.length ? 'color:var(--warn)' : '') + '">' + cst.vencidas.length + ' seguimiento' + (cst.vencidas.length !== 1 ? 's' : '') + ' vencido' + (cst.vencidas.length !== 1 ? 's' : '') + ' · cierre ' + cst.tasa + '%</div>' +
+  '</div>';
   // Cobranza card
   const cobPend = Object.values(cobData).filter(v=>v.estado!=='Cobrado');
   const cobTotal = cobPend.reduce((s,i)=>s+Number(i.monto||0),0);
@@ -978,7 +1587,10 @@ window.addTask = (section, member) => {
   push(ref(db, `v2/${section}/${member}`), { text, done: false, ts: Date.now() });
   input.value = ''; input.focus();
 };
-window.toggleTask = (section, member, id, checked) => update(ref(db, `v2/${section}/${member}/${id}`), { done: checked });
+window.toggleTask = (section, member, id, checked) => {
+  update(ref(db, 'v2/' + section + '/' + member + '/' + id), { done: checked });
+  ganarXP(checked ? 5 : -5, 'Pendiente completado', member);
+};
 window.delTask = (section, member, id) => { remove(ref(db, `v2/${section}/${member}/${id}`)); toast('Eliminado'); };
 window.delLic = (id) => { remove(ref(db, `licencias/${id}`)); toast('Registro eliminado'); };
 
