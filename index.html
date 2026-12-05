@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Pendientes — Grupo Penta</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -233,6 +233,8 @@ tr:hover td { background: rgba(255,255,255,.02); }
 .pill-enviada { background: rgba(74,158,255,.12); color: var(--ja); }
 .pill-ganada { background: rgba(82,199,122,.12); color: var(--ok); }
 .pill-perdida { background: rgba(255,107,107,.15); color: var(--danger); }
+.pill-proceso { background: rgba(249,115,22,.16); color: var(--warn); }
+.pill-gris { background: rgba(255,255,255,.10); color: var(--text2); }
 .cot-filtros { display: flex; gap: 6px; flex-wrap: wrap; }
 .cot-filtro { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border); background: transparent; color: var(--text2); font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
 .cot-filtro.active { border-color: var(--accent); color: var(--accent); }
@@ -261,6 +263,59 @@ tr:hover td { background: rgba(255,255,255,.02); }
 .xp-pop { position: fixed; top: 70px; left: 50%; transform: translate(-50%, 0); background: #2a2410; border: 1px solid var(--accent); color: var(--accent); font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 99px; opacity: 0; pointer-events: none; z-index: 999; white-space: nowrap; }
 .xp-pop.show { animation: xpPop 1.8s ease; }
 @keyframes xpPop { 0% { opacity: 0; transform: translate(-50%, 0); } 15% { opacity: 1; transform: translate(-50%, -6px); } 75% { opacity: 1; transform: translate(-50%, -10px); } 100% { opacity: 0; transform: translate(-50%, -24px); } }
+
+/* SERVICIOS */
+textarea.form-input { resize: vertical; min-height: 54px; font-family: inherit; line-height: 1.4; }
+.srv-sep { grid-column: 1 / -1; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+.srv-print { font-size: 11px !important; white-space: nowrap; }
+#print-area { display: none; }
+@media print {
+  @page { size: letter; margin: 12mm; }
+  html, body { background: #fff !important; }
+  body > *:not(#print-area) { display: none !important; }
+  #print-area { display: block !important; color: #111; font-family: Arial, Helvetica, sans-serif; font-size: 11px; }
+  #print-area * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+#print-area .pr-head { display: flex; gap: 14px; align-items: center; border-bottom: 2px solid #0b1f6b; padding-bottom: 8px; margin-bottom: 10px; }
+#print-area .pr-head img { width: 72px; }
+#print-area .pr-emp { flex: 1; font-size: 10px; line-height: 1.5; color: #222; }
+#print-area .pr-emp b { font-size: 17px; color: #0b1f6b; }
+#print-area .pr-tit { text-align: right; }
+#print-area .pr-tit .t { font-size: 15px; font-weight: 700; color: #0b1f6b; }
+#print-area .pr-tit .f { font-size: 14px; color: #c00000; font-weight: 700; margin-top: 4px; }
+#print-area .pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+#print-area .pr-box { border: 1px solid #9a9a9a; border-radius: 6px; padding: 7px 9px; margin-bottom: 8px; }
+#print-area .pr-grid .pr-box { margin-bottom: 0; }
+#print-area .pr-box h4 { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: #0b1f6b; margin: 0 0 5px; }
+#print-area .pr-row { display: flex; gap: 6px; margin: 2px 0; }
+#print-area .pr-row span:first-child { color: #555; min-width: 96px; }
+#print-area .pr-txt { min-height: 34px; white-space: pre-wrap; }
+#print-area .pr-conf { font-size: 10.5px; margin-top: 4px; }
+#print-area .pr-firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 44px; }
+#print-area .pr-firma { text-align: center; border-top: 1px solid #333; padding-top: 4px; font-size: 10px; }
+#print-area .pr-legal { font-size: 9.5px; color: #333; margin-top: 16px; line-height: 1.5; border-top: 1px solid #ccc; padding-top: 6px; }
+
+/* BÓVEDA DE CONTRASEÑAS */
+.bov-lock { max-width: 420px; margin: 40px auto; text-align: center; }
+.bov-lock .mis-box { padding: 24px; }
+.bov-lock h3 { font-size: 17px; font-weight: 500; margin-bottom: 6px; }
+.bov-lock p { font-size: 12.5px; color: var(--text2); margin-bottom: 14px; line-height: 1.5; }
+.bov-lock .form-input { margin-bottom: 8px; text-align: center; }
+.bov-list { display: flex; flex-direction: column; gap: 10px; }
+.bov-cli { padding: 0 !important; overflow: hidden; }
+.bov-cli-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; }
+.bov-cli-name { font-size: 14px; font-weight: 500; flex: 1; }
+.bov-cli-sub { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.bov-devs { border-top: 1px solid var(--border); padding: 6px 16px 12px; }
+.bov-dev { display: grid; grid-template-columns: 1.3fr 1.3fr 1.2fr 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; align-items: start; }
+.bov-dev:last-child { border-bottom: none; }
+@media (max-width: 700px) { .bov-dev { grid-template-columns: 1fr 1fr; } }
+.bov-lbl { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.bov-val { display: flex; align-items: center; gap: 4px; word-break: break-all; }
+.bov-val code { font-family: 'DM Mono', monospace; font-size: 12px; }
+.bov-mini { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 12px; padding: 0 3px; }
+.bov-mini:hover { color: var(--accent); }
+.bov-edit-dev { border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; background: rgba(255,255,255,.03); }
 
 /* TOAST */
 .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--surface2); border: 1px solid var(--border2); color: var(--text); font-size: 12px; font-family: 'DM Mono', monospace; padding: 7px 16px; border-radius: 99px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 999; }
@@ -388,6 +443,81 @@ body.claro .res-card, body.claro .member-col, body.claro .lic-table-wrap, body.c
 body.claro .topbar { background: rgba(255,255,255,0.22); }
 body.claro .task-item { background: rgba(255,255,255,0.30); }
 body.claro .modal { background: rgba(255,255,255,0.62); }
+/* ══ PENTA NOCHE · estilo premium ══
+   Abismo #060B18 · Marino #0E1A3A · Cobalto #2C4FD6 · Latón #D9B45A · Niebla #E8ECF5 · Pizarra #8A94AD */
+body, body * { font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif !important; }
+#print-area, #print-area * { font-family: Arial, Helvetica, sans-serif !important; }
+body { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
+.res-label, .res-sub, .sec-count, th, .form-label, .task-date, .jug-nivel, .jug-sub, .jug-racha, .pill, .lic-dias, .mis-xp,
+.alertas-title, .cob-total-label, .cob-total-sub, .col-count-badge, .sync-lbl, .sec-sep, .srv-sep, .bov-lbl, .bov-cli-sub, .alerta-dias, .task-empty, .loading, .jugador-chip {
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+.res-icon { display: none; }
+body:not(.claro) {
+  --surface: rgba(255,255,255,0.045); --surface2: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.09); --border2: rgba(255,255,255,0.18);
+  --text: #E8ECF5; --text2: #B4BCD0; --text3: #8A94AD;
+  --accent: #D9B45A; --ok: #4ADE9B; --warn: #F2A65A; --danger: #F07178;
+  --ja: #7AA7FF; --fachl: #4ADE9B; --santi: #C4A6FF;
+  background: radial-gradient(1200px 700px at 50% -10%, #0E1A3A 0%, #060B18 60%) !important;
+  background-attachment: fixed !important;
+}
+body:not(.claro) .lava span { opacity: .30 !important; filter: blur(100px) !important; }
+body:not(.claro) .lava span:nth-child(1) { background: #2C4FD6 !important; }
+body:not(.claro) .lava span:nth-child(2) { background: #16307A !important; }
+body:not(.claro) .lava span:nth-child(3) { background: #D9B45A !important; opacity: .13 !important; }
+body:not(.claro) .lava span:nth-child(4) { background: #1F3FA8 !important; }
+body:not(.claro) .lava span:nth-child(5) { background: #0B2A5E !important; }
+body:not(.claro) .topbar { background: rgba(6,11,24,0.55) !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; }
+.logo { font-weight: 600 !important; letter-spacing: -0.01em !important; }
+body:not(.claro) .logo { color: #E8ECF5 !important; }
+body:not(.claro) .logo span { color: #8A94AD !important; }
+body:not(.claro) .nav { background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.07); }
+body:not(.claro) .nav-btn { color: #8A94AD !important; font-weight: 500; }
+body:not(.claro) .nav-btn:hover:not(.active) { color: #E8ECF5 !important; }
+body:not(.claro) .nav-btn.active { background: rgba(217,180,90,0.12) !important; color: #F3E3B8 !important; border: 1px solid rgba(217,180,90,0.35) !important; }
+body:not(.claro) .res-card, body:not(.claro) .member-col, body:not(.claro) .lic-table-wrap, body:not(.claro) .cob-total-card,
+body:not(.claro) .jug-card, body:not(.claro) .mis-box, body:not(.claro) .alerta-item, body:not(.claro) .jugador-chip {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025)) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 20px 50px -20px rgba(0,0,0,0.6) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important; -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+}
+body:not(.claro) .res-card, body:not(.claro) .member-col, body:not(.claro) .lic-table-wrap, body:not(.claro) .jug-card, body:not(.claro) .mis-box { border-radius: 18px !important; }
+body:not(.claro) .cob-total-card { border-radius: 14px !important; }
+body:not(.claro) .res-card:hover { transform: translateY(-2px); border-color: rgba(217,180,90,0.30) !important; }
+.res-card { padding: 20px 22px !important; gap: 6px !important; }
+.res-label { font-size: 13px !important; font-weight: 500; color: var(--text2) !important; }
+.res-number { font-size: 38px !important; font-weight: 300 !important; letter-spacing: -0.02em !important; margin-top: 6px; }
+.res-sub { font-size: 12px !important; color: var(--text3) !important; }
+.res-member { font-size: 12px !important; }
+.sec-title { font-size: 22px !important; font-weight: 600 !important; letter-spacing: -0.015em !important; }
+.sec-count { font-size: 13px !important; color: var(--text3) !important; }
+.alertas-title { font-size: 13px !important; font-weight: 600; color: var(--text2) !important; }
+th { font-size: 12px !important; font-weight: 500 !important; color: var(--text3) !important; }
+td { font-size: 13.5px; }
+.form-label { font-size: 12px !important; font-weight: 500; color: var(--text2) !important; }
+.cob-total-label { font-size: 12px !important; font-weight: 500; color: var(--text2) !important; }
+.cob-total-amount { font-weight: 400 !important; letter-spacing: -0.01em; }
+.jug-name { font-size: 14px !important; font-weight: 600 !important; }
+.jug-nivel { color: #D9B45A !important; font-size: 12px !important; }
+body:not(.claro) .xp-bar { background: rgba(255,255,255,0.07) !important; height: 5px !important; }
+body:not(.claro) .xp-fill { background: linear-gradient(90deg, #B8913A, #F3D88B) !important; }
+body:not(.claro) .lic-add-btn, body:not(.claro) .btn-save { background: #D9B45A !important; color: #1A1406 !important; border: 1px solid #D9B45A !important; font-weight: 600 !important; border-radius: 999px !important; }
+body:not(.claro) .lic-add-btn:hover, body:not(.claro) .btn-save:hover { background: #E7C774 !important; color: #1A1406 !important; }
+body:not(.claro) .btn-cancel { border-radius: 999px !important; }
+body:not(.claro) .cot-filtro { border-color: rgba(255,255,255,0.10) !important; color: #B4BCD0 !important; }
+body:not(.claro) .cot-filtro.active { background: rgba(217,180,90,0.12) !important; color: #F3E3B8 !important; border-color: rgba(217,180,90,0.35) !important; }
+body:not(.claro) .form-input, body:not(.claro) .form-select, body:not(.claro) .add-input { background: rgba(255,255,255,0.05) !important; border-color: rgba(255,255,255,0.10) !important; border-radius: 10px !important; }
+body:not(.claro) .form-input:focus, body:not(.claro) .form-select:focus, body:not(.claro) .add-input:focus { border-color: rgba(217,180,90,0.55) !important; box-shadow: 0 0 0 3px rgba(217,180,90,0.12); }
+body:not(.claro) .modal { background: rgba(12,20,42,0.72) !important; border: 1px solid rgba(255,255,255,0.10) !important; border-radius: 22px !important; }
+.modal h3 { font-size: 19px !important; font-weight: 600 !important; letter-spacing: -0.01em; }
+body:not(.claro) .task-item { background: rgba(255,255,255,0.035) !important; border-radius: 10px !important; }
+body:not(.claro) .alerta-item { border-left: 3px solid var(--warn) !important; }
+body:not(.claro) .pill-enviada { background: rgba(122,167,255,0.14) !important; color: #A9C4FF !important; }
+.pill { font-size: 12px !important; font-weight: 500; padding: 3px 10px !important; }
+body:not(.claro) .srv-sep { color: #D9B45A !important; font-weight: 600; font-size: 12.5px !important; }
+:focus-visible { outline: 2px solid #D9B45A; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -403,6 +533,8 @@ body.claro .modal { background: rgba(255,255,255,0.62); }
     <button class="nav-btn" onclick="showView('tareas')">Tareas físicas</button>
     <button class="nav-btn" onclick="showView('pendientes')">Pendientes</button>
     <button class="nav-btn" onclick="showView('cobranza')">Cobranza</button>
+    <button class="nav-btn" id="nav-servicios" onclick="showView('servicios')">Servicios</button>
+    <button class="nav-btn" onclick="showView('contrasenas')">🔒 Contraseñas</button>
     <button class="nav-btn" id="nav-licencias" onclick="showView('licencias')">Licencias & Pagos</button>
   </nav>
   <div class="sync-row">
@@ -501,6 +633,35 @@ body.claro .modal { background: rgba(255,255,255,0.62); }
       </table>
     </div>
     <div style="margin-top:12px; display:flex; gap:16px; flex-wrap:wrap;" id="cob-totales"></div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div id="view-servicios" style="display:none">
+    <div class="lic-toolbar">
+      <div>
+        <div class="sec-title">Servicios</div>
+        <div class="sec-count" id="srv-count-lbl" style="margin-top:3px"></div>
+      </div>
+      <button class="lic-add-btn" onclick="window.nuevoServicio()" id="srv-add-btn">+ Nueva orden</button>
+    </div>
+    <div class="lic-toolbar">
+      <div class="cot-filtros" id="srv-tabs"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div class="cot-filtros" id="srv-filtros"></div>
+        <input class="add-input" id="srv-buscar" placeholder="Buscar cliente, equipo o folio…" style="max-width:260px" oninput="window.renderServicios()"/>
+      </div>
+    </div>
+    <div class="lic-table-wrap cot-table-wrap">
+      <table>
+        <thead id="srv-thead"></thead>
+        <tbody id="srv-tbody"><tr><td class="loading">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONTRASEÑAS -->
+  <div id="view-contrasenas" style="display:none">
+    <div id="bov-root"></div>
   </div>
 
   <!-- LICENCIAS & PAGOS -->
@@ -758,6 +919,93 @@ body.claro .modal { background: rgba(255,255,255,0.62); }
   </div>
 </div>
 
+<!-- MODAL ORDEN DE SERVICIO (EQUIPOS) -->
+<div class="modal-overlay" id="eqModalOverlay" onclick="if(event.target.id==='eqModalOverlay') window.closeEqModal()">
+  <div class="modal" style="max-width:640px;max-height:92vh;overflow-y:auto">
+    <h3 id="eq-modal-title">Nueva orden de servicio</h3>
+    <input type="hidden" id="eq-edit-id"/>
+    <div class="form-grid">
+      <div class="srv-sep" style="border-top:none;padding-top:0;margin-top:0">Datos del cliente</div>
+      <div class="form-group"><label class="form-label">Folio</label><input class="form-input" id="eq-folio"/></div>
+      <div class="form-group"><label class="form-label">Fecha de recepción</label><input class="form-input" id="eq-fecha" type="date"/></div>
+      <div class="form-group full"><label class="form-label">Cliente</label><input class="form-input" id="eq-cliente" placeholder="Nombre o empresa…"/></div>
+      <div class="form-group"><label class="form-label">Teléfono / WhatsApp</label><input class="form-input" id="eq-telefono"/></div>
+      <div class="form-group"><label class="form-label">Contacto</label><input class="form-input" id="eq-contacto" placeholder="Quién trae el equipo"/></div>
+      <div class="form-group full"><label class="form-label">Correo</label><input class="form-input" id="eq-correo"/></div>
+      <div class="srv-sep">Recepción</div>
+      <div class="form-group"><label class="form-label">Tipo de servicio</label><select class="form-select" id="eq-tipo"><option value="Reparación">Reparación</option><option value="Mantenimiento">Mantenimiento</option><option value="Diagnóstico">Diagnóstico</option><option value="Garantía">Garantía</option><option value="Instalación / configuración">Instalación / configuración</option></select></div>
+      <div class="form-group"><label class="form-label">Recibió</label><select class="form-select" id="eq-recibio"><option value="José Aarón">José Aarón</option><option value="FACHL">FACHL</option><option value="Santiago">Santiago</option></select></div>
+      <div class="form-group"><label class="form-label">Factura (si es garantía)</label><input class="form-input" id="eq-factura"/></div>
+      <div class="form-group"><label class="form-label">Fecha de factura</label><input class="form-input" id="eq-fechaFactura" type="date"/></div>
+      <div class="srv-sep">Equipo</div>
+      <div class="form-group"><label class="form-label">Categoría</label><select class="form-select" id="eq-categoria"><option value="Laptop">Laptop</option><option value="CPU / PC">CPU / PC</option><option value="Monitor">Monitor</option><option value="Impresora">Impresora</option><option value="Periféricos">Periféricos</option><option value="Varios">Varios</option></select></div>
+      <div class="form-group"><label class="form-label">Marca</label><input class="form-input" id="eq-marca"/></div>
+      <div class="form-group"><label class="form-label">Modelo</label><input class="form-input" id="eq-modelo"/></div>
+      <div class="form-group"><label class="form-label">Núm. de serie</label><input class="form-input" id="eq-serie"/></div>
+      <div class="form-group"><label class="form-label">Contraseña</label><input class="form-input" id="eq-password"/></div>
+      <div class="form-group"><label class="form-label">Accesorios que deja</label><input class="form-input" id="eq-accesorios" placeholder="Cargador, funda, cables…"/></div>
+      <div class="form-group full"><label class="form-label">Falla reportada por el cliente</label><textarea class="form-input" id="eq-falla" rows="2"></textarea></div>
+      <div class="form-group full"><label class="form-label">Observaciones del equipo</label><textarea class="form-input" id="eq-observaciones" rows="2" placeholder="Golpes, rayones, piezas faltantes…"></textarea></div>
+      <div class="srv-sep">Servicio realizado</div>
+      <div class="form-group full"><label class="form-label">Diagnóstico</label><textarea class="form-input" id="eq-diagnostico" rows="2"></textarea></div>
+      <div class="form-group full"><label class="form-label">Trabajo realizado</label><textarea class="form-input" id="eq-trabajo" rows="2"></textarea></div>
+      <div class="form-group"><label class="form-label">Refacciones</label><input class="form-input" id="eq-refacciones"/></div>
+      <div class="form-group"><label class="form-label">Costo total ($)</label><input class="form-input" id="eq-costo" type="number" min="0" step="0.01" placeholder="0.00"/></div>
+      <div class="form-group"><label class="form-label">Estado</label><select class="form-select" id="eq-estado"><option value="Recibido">Recibido</option><option value="En diagnóstico">En diagnóstico</option><option value="En reparación">En reparación</option><option value="Listo para entrega">Listo para entrega</option><option value="Entregado">Entregado</option><option value="Entregado sin reparar">Entregado sin reparar</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha de entrega</label><input class="form-input" id="eq-fechaEntrega" type="date"/></div>
+      <div class="form-group"><label class="form-label">Entregó</label><select class="form-select" id="eq-entrego"><option value="José Aarón">José Aarón</option><option value="FACHL">FACHL</option><option value="Santiago">Santiago</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="window.closeEqModal()">Cancelar</button>
+      <button class="btn-save" onclick="window.saveEq()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CÁMARAS -->
+<div class="modal-overlay" id="camModalOverlay" onclick="if(event.target.id==='camModalOverlay') window.closeCamModal()">
+  <div class="modal" style="max-width:520px;max-height:92vh;overflow-y:auto">
+    <h3 id="cam-modal-title">Nuevo trabajo de cámaras</h3>
+    <input type="hidden" id="cm-edit-id"/>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Fecha</label><input class="form-input" id="cm-fecha" type="date"/></div>
+      <div class="form-group"><label class="form-label">Tipo de trabajo</label><select class="form-select" id="cm-tipo"><option value="Instalación">Instalación</option><option value="Mantenimiento">Mantenimiento</option><option value="Revisión">Revisión</option><option value="Recableado">Recableado</option><option value="Garantía">Garantía</option></select></div>
+      <div class="form-group full"><label class="form-label">Cliente</label><input class="form-input" id="cm-cliente"/></div>
+      <div class="form-group full"><label class="form-label">Lugar / dirección</label><input class="form-input" id="cm-lugar"/></div>
+      <div class="form-group"><label class="form-label">Núm. de cámaras</label><input class="form-input" id="cm-camaras" type="number" min="0" step="1"/></div>
+      <div class="form-group"><label class="form-label">Técnico</label><select class="form-select" id="cm-tecnico"><option value="José Aarón">José Aarón</option><option value="FACHL">FACHL</option><option value="Santiago">Santiago</option><option value="Técnico Mérida">Técnico Mérida</option></select></div>
+      <div class="form-group"><label class="form-label">Costo ($)</label><input class="form-input" id="cm-costo" type="number" min="0" step="0.01" placeholder="0.00"/></div>
+      <div class="form-group"><label class="form-label">Estado</label><select class="form-select" id="cm-estado"><option value="Pendiente">Pendiente</option><option value="Programado">Programado</option><option value="En proceso">En proceso</option><option value="Terminado">Terminado</option><option value="Cobrado">Cobrado</option></select></div>
+      <div class="form-group full"><label class="form-label">Notas</label><textarea class="form-input" id="cm-notas" rows="2" placeholder="Material, grabador, pendientes…"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="window.closeCamModal()">Cancelar</button>
+      <button class="btn-save" onclick="window.saveCam()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CLIENTE (CONTRASEÑAS) -->
+<div class="modal-overlay" id="bovModalOverlay" onclick="if(event.target.id==='bovModalOverlay') window.closeBovModal()">
+  <div class="modal" style="max-width:620px;max-height:92vh;overflow-y:auto">
+    <h3 id="bov-modal-title">Nuevo cliente</h3>
+    <input type="hidden" id="bv-edit-id"/>
+    <div class="form-grid">
+      <div class="form-group full"><label class="form-label">Nombre del cliente / empresa</label><input class="form-input" id="bv-nombre"/></div>
+      <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" id="bv-telefono"/></div>
+      <div class="form-group"><label class="form-label">Notas</label><input class="form-input" id="bv-notas" placeholder="Dirección, quién autoriza cambios…"/></div>
+      <div class="srv-sep">Dispositivos y cuentas</div>
+      <div class="form-group full" id="bv-devs"></div>
+      <div class="form-group full"><button class="lic-add-btn" type="button" style="justify-content:center" onclick="window.bovAddDev()">+ Agregar dispositivo o cuenta</button></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="window.closeBovModal()">Cancelar</button>
+      <button class="btn-save" onclick="window.saveBov()">Guardar cifrado 🔒</button>
+    </div>
+  </div>
+</div>
+
+<div id="print-area"></div>
 <div class="xp-pop" id="xp-pop"></div>
 <div class="toast" id="toast"></div>
 
@@ -796,6 +1044,8 @@ SECTIONS.forEach(s => { allData[s.id] = {}; MEMBERS.forEach(m => { allData[s.id]
 let licData = {};
 let cobData = {};
 let cotData = {};
+let eqData = {};
+let camData = {};
 
 function setLive() {
   document.getElementById('syncDot').classList.add('live');
@@ -1121,8 +1371,9 @@ let cotFiltro = 'abiertas';
 const COT_FILTROS = [['abiertas','Abiertas'],['vencidas','Seguimiento vencido'],['Ganada','Ganadas'],['Perdida','Perdidas'],['todas','Todas']];
 
 function cotItems() { return Object.entries(cotData).map(e => Object.assign({ id: e[0] }, e[1])); }
+function cotAbierta(i) { return i.estado === 'Enviada' || i.estado === 'En proceso'; }
 function cotVencida(i) {
-  if (i.estado !== 'Enviada') return false;
+  if (!cotAbierta(i)) return false;
   const d = diasRestantes(i.seguimiento);
   return d !== null && d <= 0;
 }
@@ -1140,7 +1391,7 @@ function cotStats() {
   const it = cotItems();
   const gan = it.filter(i => i.estado === 'Ganada');
   const per = it.filter(i => i.estado === 'Perdida');
-  const env = it.filter(i => i.estado === 'Enviada');
+  const env = it.filter(cotAbierta);
   const cerradas = gan.length + per.length;
   return {
     total: it.length, ganadas: gan.length, perdidas: per.length, abiertas: env.length,
@@ -1176,12 +1427,12 @@ window.renderCot = () => {
 
   const q = (document.getElementById('cot-buscar').value || '').toLowerCase().trim();
   let items = cotItems();
-  if (cotFiltro === 'abiertas') items = items.filter(i => i.estado === 'Enviada');
+  if (cotFiltro === 'abiertas') items = items.filter(cotAbierta);
   else if (cotFiltro === 'vencidas') items = items.filter(cotVencida);
   else if (cotFiltro !== 'todas') items = items.filter(i => i.estado === cotFiltro);
   if (q) items = items.filter(i => ((i.cliente || '') + ' ' + (i.pide || '') + ' ' + (i.folio || '')).toLowerCase().includes(q));
   items.sort((a, b) => {
-    const ra = a.estado === 'Enviada' ? 0 : 1, rb = b.estado === 'Enviada' ? 0 : 1;
+    const ra = cotAbierta(a) ? 0 : 1, rb = cotAbierta(b) ? 0 : 1;
     if (ra !== rb) return ra - rb;
     if (ra === 0) return (diasRestantes(a.seguimiento) ?? 9999) - (diasRestantes(b.seguimiento) ?? 9999);
     return (b.fecha || '').localeCompare(a.fecha || '') || (b.ts || 0) - (a.ts || 0);
@@ -1194,16 +1445,16 @@ window.renderCot = () => {
   }
 
   tbody.innerHTML = items.map(i => {
-    const pill = i.estado === 'Ganada' ? 'pill-ganada' : i.estado === 'Perdida' ? 'pill-perdida' : 'pill-enviada';
+    const pill = i.estado === 'Ganada' ? 'pill-ganada' : i.estado === 'Perdida' ? 'pill-perdida' : i.estado === 'En proceso' ? 'pill-proceso' : 'pill-enviada';
     let seg = '<span style="color:var(--text3)">—</span>';
-    if (i.estado === 'Enviada') {
+    if (cotAbierta(i)) {
       const d = diasRestantes(i.seguimiento);
       seg = i.seguimiento
         ? '<span class="lic-dias ' + diasClass(d) + '">' + fechaFmtCot(i.seguimiento) + (d !== null && d <= 0 ? (d === 0 ? ' · hoy' : ' · vencido') : '') + '</span>'
         : '<span style="color:var(--warn);font-size:12px">sin fecha</span>';
     }
     const sub = [i.tipo, i.medio, i.contacto].filter(Boolean).map(escHtml).join(' · ');
-    const quick = i.estado === 'Enviada'
+    const quick = cotAbierta(i)
       ? '<button class="lic-edit" title="Marcar como ganada" onclick="window.setCotEstado(\'' + i.id + '\',\'Ganada\')">✓</button>' +
         '<button class="lic-edit" title="Posponer seguimiento 3 días" style="font-size:11px" onclick="window.posponerCot(\'' + i.id + '\')">+3d</button>'
       : '';
@@ -1477,6 +1728,408 @@ onValue(ref(db, 'juego'), snap => {
 });
 renderJuego();
 
+// ── SERVICIOS (EQUIPOS Y CÁMARAS) ─────────────────────────────
+const LOGO_GP = 'data:image/jpeg;base64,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';
+const EMPRESA_HTML = '<b>Grupo Penta</b><br>L. I. Francisco Aarón Chablé López · R.F.C. CALF 701113 C65<br>Calle Balanku #20 A, C.P. 24026, Campeche, Camp.<br>Tel. (981) 811-34-81 · Cel. 981-133-33-99 · gpopenta@gmail.com<br>Horario: L-V 9:00 am – 8:00 pm · Sábados 9:30 am – 2:30 pm';
+const LEGAL_GARANTIA = 'Para recepción de garantías el cliente deberá presentar su documento original con números de serie.';
+const LEGAL_ALMACEN = 'Si el cliente no recoge su equipo en el lapso de <b>30 días</b>, contados desde la fecha de recepción del equipo para su atención, pagará <b>$35.00 por cada día</b> que el equipo permanezca en almacén, el cual será facturado en la fecha de entrega. Pasados los <b>60 días</b>, la empresa podrá rematar el equipo para hacerse cobro del almacenamiento.';
+let srvTab = 'equipos';
+let srvFiltro = 'activos';
+
+function eqActivo(i) { return i.estado !== 'Entregado' && i.estado !== 'Entregado sin reparar'; }
+function camActivo(i) { return i.estado !== 'Terminado' && i.estado !== 'Cobrado'; }
+function srvPill(e) {
+  const c = { 'Recibido': 'pill-enviada', 'Pendiente': 'pill-enviada', 'En diagnóstico': 'pill-proceso', 'En reparación': 'pill-proceso', 'Programado': 'pill-proceso', 'En proceso': 'pill-proceso', 'Listo para entrega': 'pill-ganada', 'Terminado': 'pill-ganada', 'Entregado': 'pill-gris', 'Cobrado': 'pill-gris', 'Entregado sin reparar': 'pill-perdida' }[e] || 'pill-gris';
+  return '<span class="pill ' + c + '">' + escHtml(e || '') + '</span>';
+}
+function eqItems() { return Object.entries(eqData).map(e => Object.assign({ id: e[0] }, e[1])); }
+function camItems() { return Object.entries(camData).map(e => Object.assign({ id: e[0] }, e[1])); }
+function siguienteFolioEq() {
+  let max = 123;
+  Object.values(eqData).forEach(v => { const n = parseInt(String(v.folio || '').replace(/\D/g, ''), 10); if (n > max) max = n; });
+  return String(max + 1);
+}
+
+window.setSrvTab = (t) => { srvTab = t; window.renderServicios(); };
+window.setSrvFiltro = (f) => { srvFiltro = f; window.renderServicios(); };
+
+window.renderServicios = () => {
+  const tbody = document.getElementById('srv-tbody');
+  if (!tbody) return;
+  const eqAct = eqItems().filter(eqActivo).length;
+  const camAct = camItems().filter(camActivo).length;
+  document.getElementById('srv-count-lbl').textContent = eqAct + ' equipo' + (eqAct !== 1 ? 's' : '') + ' en taller · ' + camAct + ' trabajo' + (camAct !== 1 ? 's' : '') + ' de cámaras pendiente' + (camAct !== 1 ? 's' : '');
+  document.getElementById('srv-add-btn').textContent = srvTab === 'equipos' ? '+ Nueva orden' : '+ Nuevo trabajo';
+  document.getElementById('srv-tabs').innerHTML =
+    '<button class="cot-filtro' + (srvTab === 'equipos' ? ' active' : '') + '" onclick="window.setSrvTab(\'equipos\')">💻 Equipos (' + eqAct + ')</button>' +
+    '<button class="cot-filtro' + (srvTab === 'camaras' ? ' active' : '') + '" onclick="window.setSrvTab(\'camaras\')">📹 Cámaras (' + camAct + ')</button>';
+  document.getElementById('srv-filtros').innerHTML = [['activos', 'Activos'], ['todos', 'Todos']].map(f =>
+    '<button class="cot-filtro' + (srvFiltro === f[0] ? ' active' : '') + '" onclick="window.setSrvFiltro(\'' + f[0] + '\')">' + f[1] + '</button>').join('');
+  const q = (document.getElementById('srv-buscar').value || '').toLowerCase().trim();
+  const thead = document.getElementById('srv-thead');
+
+  if (srvTab === 'equipos') {
+    thead.innerHTML = '<tr><th>Folio</th><th>Recepción</th><th>Cliente</th><th>Equipo</th><th>Falla</th><th>Estado</th><th>Días</th><th></th></tr>';
+    let items = eqItems();
+    if (srvFiltro === 'activos') items = items.filter(eqActivo);
+    if (q) items = items.filter(i => [i.folio, i.cliente, i.marca, i.modelo, i.serie, i.categoria].join(' ').toLowerCase().includes(q));
+    items.sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.ts || 0) - (a.ts || 0));
+    if (!items.length) { tbody.innerHTML = '<tr><td colspan="8" class="task-empty" style="text-align:center;padding:24px">' + (eqItems().length ? 'Nada en este filtro' : 'Sin órdenes — crea una con + Nueva orden') + '</td></tr>'; return; }
+    tbody.innerHTML = items.map(i => {
+      const dias = i.fecha ? -diasRestantes(i.fecha) : null;
+      const diasCls = !eqActivo(i) || dias === null ? 'dias-ok' : dias >= 30 ? 'dias-vencido' : dias >= 15 ? 'dias-warn' : 'dias-ok';
+      return '<tr>' +
+        '<td style="font-family:\'DM Mono\',monospace;font-size:12px">' + escHtml(i.folio || '—') + '</td>' +
+        '<td style="font-family:\'DM Mono\',monospace;font-size:12px;white-space:nowrap">' + fechaFmtCot(i.fecha) + '</td>' +
+        '<td><div class="lic-nombre">' + escHtml(i.cliente || '') + '</div><div style="font-size:11px;color:var(--text3);margin-top:2px">' + escHtml(i.telefono || '') + '</div></td>' +
+        '<td>' + escHtml([i.categoria, i.marca, i.modelo].filter(Boolean).join(' · ')) + '<div style="font-size:11px;color:var(--text3);margin-top:2px">' + escHtml(i.tipo || '') + '</div></td>' +
+        '<td style="max-width:200px;color:var(--text2)">' + escHtml(i.falla || '') + '</td>' +
+        '<td>' + srvPill(i.estado) + '</td>' +
+        '<td><span class="lic-dias ' + diasCls + '">' + (eqActivo(i) && dias !== null ? dias + ' d' : '—') + '</span></td>' +
+        '<td><div style="display:flex;gap:6px;align-items:center">' +
+          '<button class="lic-edit srv-print" title="Imprimir orden de recepción" onclick="window.imprimirOrden(\'' + i.id + '\')">🖨 Orden</button>' +
+          '<button class="lic-edit srv-print" title="Imprimir reporte de servicio" onclick="window.imprimirReporte(\'' + i.id + '\')">🖨 Reporte</button>' +
+          '<button class="lic-edit" title="Editar" onclick="window.editEq(\'' + i.id + '\')">✎</button>' +
+          '<button class="lic-del" title="Eliminar" onclick="window.delEq(\'' + i.id + '\')">✕</button>' +
+        '</div></td></tr>';
+    }).join('');
+  } else {
+    thead.innerHTML = '<tr><th>Fecha</th><th>Cliente</th><th>Lugar</th><th>Tipo</th><th>Cámaras</th><th>Técnico</th><th>Costo</th><th>Estado</th><th></th></tr>';
+    let items = camItems();
+    if (srvFiltro === 'activos') items = items.filter(camActivo);
+    if (q) items = items.filter(i => [i.cliente, i.lugar, i.tipo, i.notas].join(' ').toLowerCase().includes(q));
+    items.sort((a, b) => (a.fecha || '9999').localeCompare(b.fecha || '9999'));
+    if (!items.length) { tbody.innerHTML = '<tr><td colspan="9" class="task-empty" style="text-align:center;padding:24px">' + (camItems().length ? 'Nada en este filtro' : 'Sin trabajos — agrega uno con + Nuevo trabajo') + '</td></tr>'; return; }
+    tbody.innerHTML = items.map(i =>
+      '<tr>' +
+      '<td style="font-family:\'DM Mono\',monospace;font-size:12px;white-space:nowrap">' + fechaFmtCot(i.fecha) + '</td>' +
+      '<td><div class="lic-nombre">' + escHtml(i.cliente || '') + '</div>' + (i.notas ? '<div style="font-size:11px;color:var(--text3);margin-top:2px;max-width:220px">' + escHtml(i.notas) + '</div>' : '') + '</td>' +
+      '<td style="max-width:180px">' + escHtml(i.lugar || '') + '</td>' +
+      '<td>' + escHtml(i.tipo || '') + '</td>' +
+      '<td style="text-align:center">' + escHtml(String(i.camaras || '—')) + '</td>' +
+      '<td style="white-space:nowrap">' + escHtml(i.tecnico || '') + '</td>' +
+      '<td style="font-family:\'DM Mono\',monospace;font-size:12px;white-space:nowrap">' + fmt(i.costo) + '</td>' +
+      '<td>' + srvPill(i.estado) + '</td>' +
+      '<td><div style="display:flex;gap:6px;align-items:center">' +
+        '<button class="lic-edit" title="Editar" onclick="window.editCam(\'' + i.id + '\')">✎</button>' +
+        '<button class="lic-del" title="Eliminar" onclick="window.delCam(\'' + i.id + '\')">✕</button>' +
+      '</div></td></tr>').join('');
+  }
+};
+
+onValue(ref(db, 'servicios_eq'), snap => { eqData = snap.val() || {}; window.renderServicios(); renderResumen(); setLive(); });
+onValue(ref(db, 'servicios_cam'), snap => { camData = snap.val() || {}; window.renderServicios(); renderResumen(); setLive(); });
+
+window.nuevoServicio = () => { if (srvTab === 'equipos') window.openEqModal(); else window.openCamModal(); };
+
+const EQ_CAMPOS = ['folio','fecha','cliente','telefono','contacto','correo','tipo','recibio','factura','fechaFactura','categoria','marca','modelo','serie','password','accesorios','falla','observaciones','diagnostico','trabajo','refacciones','costo','estado','fechaEntrega','entrego'];
+function nombreJugador() { const m = MEMBERS.find(x => x.id === jugador); return m ? m.name : 'José Aarón'; }
+function fillEqModal(d) {
+  d = d || {};
+  const nuevo = !d._id;
+  const def = { folio: nuevo ? siguienteFolioEq() : '', fecha: nuevo ? isoMas(0) : '', tipo: 'Reparación', recibio: nombreJugador(), categoria: 'Laptop', estado: 'Recibido', entrego: nombreJugador() };
+  EQ_CAMPOS.forEach(k => { document.getElementById('eq-' + k).value = d[k] !== undefined && d[k] !== null && d[k] !== '' ? d[k] : (def[k] || ''); });
+  document.getElementById('eq-edit-id').value = d._id || '';
+}
+window.openEqModal = () => { document.getElementById('eq-modal-title').textContent = 'Nueva orden de servicio'; fillEqModal(); document.getElementById('eqModalOverlay').classList.add('open'); document.getElementById('eq-cliente').focus(); };
+window.editEq = (id) => { const it = eqData[id]; if (!it) return; document.getElementById('eq-modal-title').textContent = 'Orden de servicio · Folio ' + (it.folio || ''); fillEqModal(Object.assign({}, it, { _id: id })); document.getElementById('eqModalOverlay').classList.add('open'); };
+window.closeEqModal = () => document.getElementById('eqModalOverlay').classList.remove('open');
+window.saveEq = () => {
+  const cliente = document.getElementById('eq-cliente').value.trim();
+  if (!cliente) { document.getElementById('eq-cliente').focus(); return; }
+  const editId = document.getElementById('eq-edit-id').value;
+  const entry = {};
+  EQ_CAMPOS.forEach(k => { entry[k] = document.getElementById('eq-' + k).value.trim(); });
+  entry.costo = parseFloat(entry.costo) || 0;
+  if ((entry.estado === 'Entregado' || entry.estado === 'Entregado sin reparar') && !entry.fechaEntrega) entry.fechaEntrega = isoMas(0);
+  entry.ts = Date.now();
+  if (editId) {
+    const antes = eqData[editId] || {};
+    update(ref(db, 'servicios_eq/' + editId), entry); toast('Actualizado ✓');
+    if (eqActivo(antes) && !eqActivo(entry)) ganarXP(15, 'Equipo entregado');
+  } else {
+    push(ref(db, 'servicios_eq'), entry); toast('Orden guardada ✓'); ganarXP(10, 'Orden de servicio');
+  }
+  window.closeEqModal();
+};
+window.delEq = (id) => { if (!confirm('¿Eliminar esta orden de servicio?')) return; remove(ref(db, 'servicios_eq/' + id)); toast('Eliminada'); };
+
+const CAM_CAMPOS = ['fecha','tipo','cliente','lugar','camaras','tecnico','costo','estado','notas'];
+function fillCamModal(d) {
+  d = d || {};
+  const def = { fecha: d._id ? '' : isoMas(0), tipo: 'Instalación', tecnico: nombreJugador(), estado: 'Pendiente' };
+  CAM_CAMPOS.forEach(k => { document.getElementById('cm-' + k).value = d[k] !== undefined && d[k] !== null && d[k] !== '' ? d[k] : (def[k] || ''); });
+  document.getElementById('cm-edit-id').value = d._id || '';
+}
+window.openCamModal = () => { document.getElementById('cam-modal-title').textContent = 'Nuevo trabajo de cámaras'; fillCamModal(); document.getElementById('camModalOverlay').classList.add('open'); document.getElementById('cm-cliente').focus(); };
+window.editCam = (id) => { const it = camData[id]; if (!it) return; document.getElementById('cam-modal-title').textContent = 'Editar trabajo de cámaras'; fillCamModal(Object.assign({}, it, { _id: id })); document.getElementById('camModalOverlay').classList.add('open'); };
+window.closeCamModal = () => document.getElementById('camModalOverlay').classList.remove('open');
+window.saveCam = () => {
+  const cliente = document.getElementById('cm-cliente').value.trim();
+  if (!cliente) { document.getElementById('cm-cliente').focus(); return; }
+  const editId = document.getElementById('cm-edit-id').value;
+  const entry = {};
+  CAM_CAMPOS.forEach(k => { entry[k] = document.getElementById('cm-' + k).value.trim(); });
+  entry.costo = parseFloat(entry.costo) || 0;
+  entry.camaras = parseInt(entry.camaras, 10) || 0;
+  entry.ts = Date.now();
+  if (editId) {
+    const antes = camData[editId] || {};
+    update(ref(db, 'servicios_cam/' + editId), entry); toast('Actualizado ✓');
+    if (camActivo(antes) && !camActivo(entry)) ganarXP(20, 'Trabajo de cámaras terminado');
+  } else {
+    push(ref(db, 'servicios_cam'), entry); toast('Trabajo guardado ✓'); ganarXP(5, 'Trabajo de cámaras');
+  }
+  window.closeCamModal();
+};
+window.delCam = (id) => { if (!confirm('¿Eliminar este trabajo?')) return; remove(ref(db, 'servicios_cam/' + id)); toast('Eliminado'); };
+
+// ── Impresión ──
+function prRow(l, v) { return '<div class="pr-row"><span>' + l + '</span><span>' + escHtml(v || '—') + '</span></div>'; }
+function prHead(titulo, folio) {
+  return '<div class="pr-head"><img src="' + LOGO_GP + '"/><div class="pr-emp">' + EMPRESA_HTML + '</div>' +
+    '<div class="pr-tit"><div class="t">' + titulo + '</div><div class="f">Folio N° ' + escHtml(folio || '') + '</div></div></div>';
+}
+function prCliente(e) {
+  return '<div class="pr-box"><h4>Datos del cliente</h4>' + prRow('Cliente:', e.cliente) + prRow('Teléfono:', e.telefono) + prRow('Contacto:', e.contacto) + prRow('Correo:', e.correo) + '</div>';
+}
+function prEquipo(e) {
+  return '<div class="pr-box"><h4>Equipo</h4><div class="pr-grid" style="margin:0">' +
+    '<div>' + prRow('Categoría:', e.categoria) + prRow('Marca:', e.marca) + prRow('Modelo:', e.modelo) + '</div>' +
+    '<div>' + prRow('Núm. de serie:', e.serie) + prRow('Contraseña:', e.password) + prRow('Accesorios:', e.accesorios) + '</div></div></div>';
+}
+function prTexto(t, v) { return '<div class="pr-box"><h4>' + t + '</h4><div class="pr-txt">' + escHtml(v || '') + '</div></div>'; }
+function imprimir(html, nombre) {
+  const area = document.getElementById('print-area');
+  area.innerHTML = html;
+  const t = document.title;
+  document.title = nombre;
+  setTimeout(() => { window.print(); document.title = t; }, 150);
+}
+window.imprimirOrden = (id) => {
+  const e = eqData[id]; if (!e) return;
+  const garantia = e.tipo === 'Garantía' || e.factura;
+  const html = prHead('Orden de Servicio Técnico', e.folio) +
+    '<div class="pr-grid">' + prCliente(e) +
+    '<div class="pr-box"><h4>Datos de recepción</h4>' + prRow('Fecha de recepción:', fechaFmtCot(e.fecha)) + prRow('Tipo de servicio:', e.tipo) +
+      (garantia ? prRow('Factura:', (e.factura || '—') + (e.fechaFactura ? '  ·  ' + fechaFmtCot(e.fechaFactura) : '')) : '') + prRow('Recibió:', e.recibio) + '</div></div>' +
+    prEquipo(e) + prTexto('Falla reportada por el cliente', e.falla) + prTexto('Observaciones del equipo', e.observaciones) +
+    '<div class="pr-box pr-conf">Acepto de conformidad que entrego el equipo en las condiciones que se especifican para ser sometido a una revisión técnica y/o garantía.</div>' +
+    '<div class="pr-firmas"><div class="pr-firma">Nombre y firma del cliente</div><div class="pr-firma">Recibió: ' + escHtml(e.recibio || '') + '</div></div>' +
+    '<div class="pr-legal">' + LEGAL_GARANTIA + '<br>' + LEGAL_ALMACEN + '</div>';
+  imprimir(html, 'Orden de servicio ' + (e.folio || '') + ' - ' + (e.cliente || ''));
+};
+window.imprimirReporte = (id) => {
+  const e = eqData[id]; if (!e) return;
+  const noRep = e.estado === 'Entregado sin reparar';
+  const html = prHead('Reporte de Servicio Técnico', e.folio) +
+    '<div class="pr-grid">' + prCliente(e) +
+    '<div class="pr-box"><h4>Servicio</h4>' + prRow('Recepción:', fechaFmtCot(e.fecha)) + prRow('Entrega:', fechaFmtCot(e.fechaEntrega)) + prRow('Tipo de servicio:', e.tipo) + prRow('Estado:', e.estado) + '</div></div>' +
+    prEquipo(e) + prTexto('Falla reportada por el cliente', e.falla) + prTexto('Diagnóstico', e.diagnostico) + prTexto('Trabajo realizado', e.trabajo) +
+    '<div class="pr-box"><div class="pr-grid" style="margin:0"><div>' + prRow('Refacciones:', e.refacciones) + '</div><div>' + prRow('Costo total:', fmt(e.costo)) + '</div></div></div>' +
+    '<div class="pr-box pr-conf">' + (noRep
+      ? 'Recibo de conformidad el equipo NO reparado de acuerdo a mis instrucciones, deslindando de toda responsabilidad a la empresa.'
+      : 'Recibo de conformidad el equipo reparado y funcionando a mi completa satisfacción.') + '</div>' +
+    '<div class="pr-firmas"><div class="pr-firma">Nombre y firma del cliente<br>Fecha: ' + fechaFmtCot(e.fechaEntrega) + '</div><div class="pr-firma">Entregó: ' + escHtml(e.entrego || '') + '</div></div>' +
+    '<div class="pr-legal">' + LEGAL_GARANTIA + '</div>';
+  imprimir(html, 'Reporte de servicio ' + (e.folio || '') + ' - ' + (e.cliente || ''));
+};
+
+// ── BÓVEDA DE CONTRASEÑAS (cifrada en el navegador) ──────────
+const BOV_TIPOS = [
+  ['dvr', '📹 DVR / NVR'], ['camara', '📷 Cámara IP'], ['appcam', '📱 App de cámaras (Hik-Connect, DMSS, EZVIZ)'],
+  ['hotmail', '✉️ Correo Hotmail / Outlook'], ['gmail', '✉️ Correo Gmail'], ['microsoft', '🪟 Cuenta Microsoft / Office'],
+  ['pc', '💻 Computadora (Windows)'], ['wifi', '📶 Módem / WiFi'], ['router', '🌐 Router / Access point'],
+  ['checador', '🕒 Checador'], ['videoportero', '🔔 Videoportero'], ['celular', '📱 Celular / iCloud / Google'],
+  ['sat', '🧾 Portal / facturación'], ['otro', '🔑 Otro']
+];
+const BOV_TIPO_LBL = Object.fromEntries(BOV_TIPOS);
+const _enc = new TextEncoder(), _dec = new TextDecoder();
+let bovCfg = null, bovRaw = {}, bovKey = null, bovItems = {}, bovEdit = [], bovTimer = null, bovAbiertos = {}, bovVer = {}, bovError = '';
+
+function escAttr(s) { return escHtml(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function aB64(buf) { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+function deB64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+async function derivarClave(pass, saltB64) {
+  const base = await crypto.subtle.importKey('raw', _enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: deB64(saltB64), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function cifrar(obj, key) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key || bovKey, _enc.encode(JSON.stringify(obj)));
+  return aB64(iv) + ':' + aB64(ct);
+}
+async function descifrar(str, key) {
+  const p = String(str).split(':');
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(p[0]) }, key || bovKey, deB64(p[1]));
+  return JSON.parse(_dec.decode(pt));
+}
+async function bovDescifrarTodo() {
+  const out = {};
+  for (const [id, v] of Object.entries(bovRaw)) { try { out[id] = await descifrar(v.d); } catch (e) { out[id] = { nombre: '(no se pudo descifrar)', dispositivos: [] }; } }
+  bovItems = out;
+}
+function bovTocar() {
+  clearTimeout(bovTimer);
+  if (bovKey) bovTimer = setTimeout(() => { window.bovBloquear(); toast('Bóveda bloqueada por inactividad'); }, 10 * 60 * 1000);
+}
+window.bovBloquear = () => { bovKey = null; bovItems = {}; bovVer = {}; window.closeBovModal(); window.renderBoveda(); };
+
+window.bovCrear = async () => {
+  const a = document.getElementById('bov-p1').value, b = document.getElementById('bov-p2').value;
+  if (a.length < 8) { bovError = 'La clave maestra debe tener al menos 8 caracteres.'; return window.renderBoveda(); }
+  if (a !== b) { bovError = 'Las dos claves no coinciden.'; return window.renderBoveda(); }
+  const salt = aB64(crypto.getRandomValues(new Uint8Array(16)));
+  const key = await derivarClave(a, salt);
+  const check = await cifrar({ ok: 'penta' }, key);
+  await update(ref(db, 'boveda/config'), { salt, check, ts: Date.now() });
+  bovKey = key; bovError = ''; bovItems = {}; bovTocar();
+  toast('Bóveda creada 🔒');
+  window.renderBoveda();
+};
+window.bovAbrir = async () => {
+  const p = document.getElementById('bov-p1').value;
+  if (!p || !bovCfg) return;
+  try {
+    const key = await derivarClave(p, bovCfg.salt);
+    const chk = await descifrar(bovCfg.check, key);
+    if (!chk || chk.ok !== 'penta') throw new Error('x');
+    bovKey = key; bovError = '';
+    await bovDescifrarTodo(); bovTocar();
+  } catch (e) { bovError = 'Clave incorrecta.'; }
+  window.renderBoveda();
+};
+
+onValue(ref(db, 'boveda'), async snap => {
+  const v = snap.val() || {};
+  bovCfg = v.config || null;
+  bovRaw = v.items || {};
+  if (bovKey) await bovDescifrarTodo();
+  if (document.getElementById('view-contrasenas').style.display !== 'none') window.renderBoveda();
+  setLive();
+});
+
+window.renderBoveda = () => {
+  const root = document.getElementById('bov-root');
+  if (!root) return;
+  const err = bovError ? '<p style="color:var(--danger);margin:4px 0 10px">' + escHtml(bovError) + '</p>' : '';
+  if (!bovCfg) {
+    root.innerHTML = '<div class="bov-lock"><div class="mis-box"><div style="font-size:34px">🔐</div><h3>Crear la bóveda de contraseñas</h3>' +
+      '<p>Las contraseñas de tus clientes se guardan <b>cifradas</b> con una clave maestra. Sin esa clave nadie puede leerlas, ni siquiera desde la base de datos.<br><b>Si la olvidas no hay forma de recuperarlas</b>: anótala en un lugar seguro y compártela solo con quien deba verlas.</p>' +
+      err + '<input class="form-input" id="bov-p1" type="password" placeholder="Clave maestra (mín. 8 caracteres)"/>' +
+      '<input class="form-input" id="bov-p2" type="password" placeholder="Repite la clave" onkeydown="if(event.key===\'Enter\') window.bovCrear()"/>' +
+      '<button class="lic-add-btn" style="width:100%;justify-content:center;margin-top:6px" onclick="window.bovCrear()">Crear bóveda</button></div></div>';
+    return;
+  }
+  if (!bovKey) {
+    root.innerHTML = '<div class="bov-lock"><div class="mis-box"><div style="font-size:34px">🔒</div><h3>Contraseñas de clientes</h3>' +
+      '<p>Escribe la clave maestra para abrir la bóveda. Se vuelve a bloquear sola después de 10 minutos sin usarla.</p>' + err +
+      '<input class="form-input" id="bov-p1" type="password" placeholder="Clave maestra" onkeydown="if(event.key===\'Enter\') window.bovAbrir()"/>' +
+      '<button class="lic-add-btn" style="width:100%;justify-content:center;margin-top:6px" onclick="window.bovAbrir()">Abrir</button></div></div>';
+    setTimeout(() => { const i = document.getElementById('bov-p1'); if (i) i.focus(); }, 50);
+    return;
+  }
+  bovTocar();
+  const q = ((document.getElementById('bov-buscar') || {}).value || '').toLowerCase().trim();
+  let items = Object.entries(bovItems).map(e => Object.assign({ id: e[0] }, e[1]));
+  const total = items.length;
+  if (q) items = items.filter(c => (c.nombre + ' ' + (c.telefono || '') + ' ' + (c.notas || '') + ' ' + (c.dispositivos || []).map(d => [BOV_TIPO_LBL[d.tipo], d.desc, d.usuario, d.extra].join(' ')).join(' ')).toLowerCase().includes(q));
+  items.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
+  let html = '<div class="lic-toolbar"><div><div class="sec-title">🔒 Contraseñas de clientes</div><div class="sec-count" style="margin-top:3px">' + total + ' cliente' + (total !== 1 ? 's' : '') + ' · cifrado en tu navegador</div></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cot-filtro" onclick="window.bovBloquear()">🔒 Bloquear</button><button class="lic-add-btn" onclick="window.openBovModal()">+ Nuevo cliente</button></div></div>' +
+    '<div class="lic-toolbar"><input class="add-input" id="bov-buscar" placeholder="Buscar cliente, dispositivo, usuario o IP…" style="max-width:340px" value="' + escAttr(q) + '" oninput="window.renderBoveda()"/></div>';
+  if (!items.length) html += '<div class="mis-box" style="text-align:center;color:var(--text3);padding:28px">' + (total ? 'Sin resultados' : 'Aún no hay clientes — agrega el primero con + Nuevo cliente') + '</div>';
+  html += '<div class="bov-list">' + items.map(c => {
+    const devs = c.dispositivos || [];
+    const abierto = bovAbiertos[c.id] || !!q;
+    return '<div class="mis-box bov-cli"><div class="bov-cli-head" onclick="window.bovToggle(\'' + c.id + '\')">' +
+      '<span style="font-size:13px;color:var(--text3)">' + (abierto ? '▾' : '▸') + '</span>' +
+      '<div style="flex:1;min-width:0"><div class="bov-cli-name">' + escHtml(c.nombre || '') + '</div><div class="bov-cli-sub">' + devs.length + ' dispositivo' + (devs.length !== 1 ? 's' : '') + (c.telefono ? ' · ' + escHtml(c.telefono) : '') + (c.notas ? ' · ' + escHtml(c.notas) : '') + '</div></div>' +
+      '<button class="lic-edit" title="Editar" onclick="event.stopPropagation();window.editBov(\'' + c.id + '\')">✎</button>' +
+      '<button class="lic-del" title="Eliminar" onclick="event.stopPropagation();window.delBov(\'' + c.id + '\')">✕</button></div>' +
+      (abierto ? '<div class="bov-devs">' + (devs.length ? devs.map((d, k) => {
+        const vk = c.id + '_' + k, ver = bovVer[vk];
+        return '<div class="bov-dev">' +
+          '<div><div class="bov-lbl">' + escHtml(BOV_TIPO_LBL[d.tipo] || d.tipo || '') + '</div><div>' + escHtml(d.desc || '') + '</div></div>' +
+          '<div><div class="bov-lbl">Usuario / correo</div><div class="bov-val"><code>' + escHtml(d.usuario || '—') + '</code>' + (d.usuario ? '<button class="bov-mini" title="Copiar" onclick="window.bovCopiar(\'' + c.id + '\',' + k + ',\'usuario\')">⧉</button>' : '') + '</div></div>' +
+          '<div><div class="bov-lbl">Contraseña</div><div class="bov-val"><code>' + (d.pass ? (ver ? escHtml(d.pass) : '••••••••') : '—') + '</code>' + (d.pass ? '<button class="bov-mini" title="Ver" onclick="window.bovVerPass(\'' + vk + '\')">' + (ver ? '🙈' : '👁') + '</button><button class="bov-mini" title="Copiar" onclick="window.bovCopiar(\'' + c.id + '\',' + k + ',\'pass\')">⧉</button>' : '') + '</div></div>' +
+          '<div><div class="bov-lbl">IP / serie / código</div><div class="bov-val"><code>' + escHtml(d.extra || '—') + '</code></div>' + (d.notas ? '<div style="font-size:11px;color:var(--text3);margin-top:3px">' + escHtml(d.notas) + '</div>' : '') + '</div>' +
+        '</div>';
+      }).join('') : '<div style="font-size:12px;color:var(--text3);padding:8px 0">Sin dispositivos</div>') + '</div>' : '') +
+    '</div>';
+  }).join('') + '</div>';
+  const foco = document.activeElement && document.activeElement.id === 'bov-buscar';
+  root.innerHTML = html;
+  if (foco) { const i = document.getElementById('bov-buscar'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+};
+window.bovToggle = (id) => { bovAbiertos[id] = !bovAbiertos[id]; window.renderBoveda(); };
+window.bovVerPass = (vk) => { bovVer[vk] = !bovVer[vk]; window.renderBoveda(); if (bovVer[vk]) setTimeout(() => { bovVer[vk] = false; window.renderBoveda(); }, 20000); };
+window.bovCopiar = async (id, k, campo) => {
+  const d = ((bovItems[id] || {}).dispositivos || [])[k] || {};
+  try { await navigator.clipboard.writeText(d[campo] || ''); toast(campo === 'pass' ? 'Contraseña copiada' : 'Usuario copiado'); } catch (e) { toast('No se pudo copiar'); }
+};
+function bovLeerDevs() {
+  bovEdit = bovEdit.map((d, k) => ({
+    tipo: document.getElementById('bvd-tipo-' + k).value, desc: document.getElementById('bvd-desc-' + k).value.trim(),
+    usuario: document.getElementById('bvd-usuario-' + k).value.trim(), pass: document.getElementById('bvd-pass-' + k).value,
+    extra: document.getElementById('bvd-extra-' + k).value.trim(), notas: document.getElementById('bvd-notas-' + k).value.trim()
+  }));
+}
+function bovPintarDevs() {
+  document.getElementById('bv-devs').innerHTML = bovEdit.map((d, k) =>
+    '<div class="bov-edit-dev"><div class="form-grid">' +
+    '<div class="form-group"><label class="form-label">Tipo</label><select class="form-select" id="bvd-tipo-' + k + '">' + BOV_TIPOS.map(t => '<option value="' + t[0] + '"' + (d.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>').join('') + '</select></div>' +
+    '<div class="form-group"><label class="form-label">Descripción</label><input class="form-input" id="bvd-desc-' + k + '" value="' + escAttr(d.desc) + '" placeholder="ej. DVR Hikvision oficina"/></div>' +
+    '<div class="form-group"><label class="form-label">Usuario / correo</label><input class="form-input" id="bvd-usuario-' + k + '" value="' + escAttr(d.usuario) + '" autocomplete="off"/></div>' +
+    '<div class="form-group"><label class="form-label">Contraseña</label><input class="form-input" id="bvd-pass-' + k + '" value="' + escAttr(d.pass) + '" autocomplete="off"/></div>' +
+    '<div class="form-group"><label class="form-label">IP / puerto / serie / código</label><input class="form-input" id="bvd-extra-' + k + '" value="' + escAttr(d.extra) + '"/></div>' +
+    '<div class="form-group"><label class="form-label">Notas</label><input class="form-input" id="bvd-notas-' + k + '" value="' + escAttr(d.notas) + '" placeholder="Correo de recuperación, PIN…"/></div>' +
+    '<div class="form-group full" style="align-items:flex-end"><button class="lic-del" type="button" onclick="window.bovQuitarDev(' + k + ')">✕ Quitar</button></div>' +
+    '</div></div>').join('');
+}
+window.bovAddDev = () => { bovLeerDevs(); bovEdit.push({ tipo: 'dvr', desc: '', usuario: '', pass: '', extra: '', notas: '' }); bovPintarDevs(); };
+window.bovQuitarDev = (k) => { bovLeerDevs(); bovEdit.splice(k, 1); bovPintarDevs(); };
+window.openBovModal = () => {
+  if (!bovKey) return;
+  document.getElementById('bov-modal-title').textContent = 'Nuevo cliente';
+  ['nombre', 'telefono', 'notas', 'edit-id'].forEach(k => { document.getElementById('bv-' + k).value = ''; });
+  bovEdit = [{ tipo: 'dvr', desc: '', usuario: '', pass: '', extra: '', notas: '' }];
+  bovPintarDevs();
+  document.getElementById('bovModalOverlay').classList.add('open');
+  document.getElementById('bv-nombre').focus();
+};
+window.editBov = (id) => {
+  const c = bovItems[id]; if (!c || !bovKey) return;
+  document.getElementById('bov-modal-title').textContent = 'Editar · ' + (c.nombre || '');
+  document.getElementById('bv-nombre').value = c.nombre || '';
+  document.getElementById('bv-telefono').value = c.telefono || '';
+  document.getElementById('bv-notas').value = c.notas || '';
+  document.getElementById('bv-edit-id').value = id;
+  bovEdit = (c.dispositivos || []).map(d => Object.assign({}, d));
+  bovPintarDevs();
+  document.getElementById('bovModalOverlay').classList.add('open');
+};
+window.closeBovModal = () => { document.getElementById('bovModalOverlay').classList.remove('open'); bovEdit = []; const d = document.getElementById('bv-devs'); if (d) d.innerHTML = ''; };
+window.saveBov = async () => {
+  if (!bovKey) { window.closeBovModal(); return; }
+  const nombre = document.getElementById('bv-nombre').value.trim();
+  if (!nombre) { document.getElementById('bv-nombre').focus(); return; }
+  bovLeerDevs();
+  const rec = { nombre, telefono: document.getElementById('bv-telefono').value.trim(), notas: document.getElementById('bv-notas').value.trim(),
+    dispositivos: bovEdit.filter(d => d.desc || d.usuario || d.pass || d.extra), actualizado: isoMas(0) };
+  const d = await cifrar(rec);
+  const editId = document.getElementById('bv-edit-id').value;
+  if (editId) { await update(ref(db, 'boveda/items/' + editId), { d, ts: Date.now() }); toast('Actualizado 🔒'); }
+  else { await push(ref(db, 'boveda/items'), { d, ts: Date.now() }); toast('Cliente guardado 🔒'); }
+  window.closeBovModal();
+};
+window.delBov = (id) => {
+  const c = bovItems[id] || {};
+  if (!confirm('¿Eliminar a ' + (c.nombre || 'este cliente') + ' y todas sus contraseñas? No se puede deshacer.')) return;
+  remove(ref(db, 'boveda/items/' + id)); toast('Eliminado');
+};
+['click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (bovKey) bovTocar(); }));
+
 // ── TASKS ──────────────────────────────────────────────────────
 function renderColumn(section, member) {
   const data = allData[section][member] || {};
@@ -1583,6 +2236,14 @@ function renderResumen() {
     '<div class="res-sub">' + fmt(cst.montoEspera) + ' en espera</div>' +
     '<div class="res-sub" style="' + (cst.vencidas.length ? 'color:var(--warn)' : '') + '">' + cst.vencidas.length + ' seguimiento' + (cst.vencidas.length !== 1 ? 's' : '') + ' vencido' + (cst.vencidas.length !== 1 ? 's' : '') + ' · cierre ' + cst.tasa + '%</div>' +
   '</div>';
+  // Servicios card
+  const eqTaller = Object.values(eqData).filter(eqActivo).length;
+  const eqListos = Object.values(eqData).filter(v => v.estado === 'Listo para entrega').length;
+  const camPend = Object.values(camData).filter(camActivo).length;
+  html += '<div class="res-card" onclick="showView(\'servicios\')"><div class="res-card-top"><span class="res-label">Servicios</span><span class="res-icon">🛠️</span></div>' +
+    '<div class="res-number">' + (eqTaller + camPend) + '</div>' +
+    '<div class="res-sub">' + eqTaller + ' equipo' + (eqTaller !== 1 ? 's' : '') + ' en taller · ' + camPend + ' de cámaras</div>' +
+    (eqListos ? '<div class="res-sub" style="color:var(--ok)">' + eqListos + ' listo' + (eqListos !== 1 ? 's' : '') + ' para entregar</div>' : '') + '</div>';
   // Cobranza card
   const cobPend = Object.values(cobData).filter(v=>v.estado!=='Cobrado');
   const cobTotal = cobPend.reduce((s,i)=>s+Number(i.monto||0),0);
@@ -1700,11 +2361,12 @@ window.saveEntry = () => {
 };
 
 // ── VIEWS ──────────────────────────────────────────────────────
-const VIEWS = ['resumen','cotizaciones','facturacion','notas','tareas','pendientes','cobranza','licencias'];
+const VIEWS = ['resumen','cotizaciones','facturacion','notas','tareas','pendientes','cobranza','servicios','contrasenas','licencias'];
 window.showView = (view) => {
   VIEWS.forEach(v => { document.getElementById('view-'+v).style.display = v===view?'':'none'; });
   document.querySelectorAll('.nav-btn').forEach((btn,i) => { btn.classList.toggle('active', VIEWS[i]===view); });
-  if (view !== 'resumen' && view !== 'licencias' && view !== 'cobranza') buildGrid(view);
+  if (view !== 'resumen' && view !== 'licencias' && view !== 'cobranza' && view !== 'servicios' && view !== 'contrasenas') buildGrid(view);
+  if (view === 'contrasenas') window.renderBoveda();
 };
 
 renderResumen();
